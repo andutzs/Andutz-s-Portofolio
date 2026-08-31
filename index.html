@@ -3,44 +3,49 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>ANDUTZS — Roblox Builder</title>
-<meta name="description" content="ANDUTZS — Roblox builder working in environment design, architecture and world building.">
+<title>ANDUTZS — Archive</title>
+<meta name="description" content="ANDUTZS — Roblox builder and environment artist. An interactive architectural archive.">
 
-<!-- Typography: Fraunces (display serif), Inter (body), JetBrains Mono (technical labels) -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,500;9..144,600&family=Inter:wght@400;500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,340;9..144,400;9..144,500&family=Inter:wght@400;500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
 <!-- ============================================================ -->
-<!-- CUSTOM CURSOR (desktop only, disabled on touch / reduced motion) -->
+<!-- CUSTOM CURSOR -->
 <!-- ============================================================ -->
 <div class="cursor" aria-hidden="true">
+  <div class="cursor__ring"><span class="cursor__label"></span></div>
   <div class="cursor__dot"></div>
-  <div class="cursor__ring"></div>
 </div>
+
+<!-- ============================================================ -->
+<!-- PERSISTENT WATERMARK -->
+<!-- ============================================================ -->
+<div class="watermark" aria-hidden="true">ARCHIVE / ANDUTZS</div>
 
 <!-- ============================================================ -->
 <!-- CINEMATIC INTRO -->
 <!-- ============================================================ -->
-<section class="intro" id="intro" aria-label="Intro">
+<section class="intro" id="intro" aria-label="Loading archive">
+  <div class="intro__grid" aria-hidden="true"></div>
   <div class="intro__grain" aria-hidden="true"></div>
-  <div class="intro__dust" aria-hidden="true"></div>
   <div class="intro__vignette" aria-hidden="true"></div>
 
-  <blockquote class="intro__quote">
-    <p>“I stopped looking for meaning when I realized I was the one who had to create it.”</p>
-  </blockquote>
+  <div class="intro__stage">
+    <p class="intro__line" data-stage="1">ARCHIVE // INITIALIZING</p>
+    <p class="intro__line" data-stage="2">ACCESSING VISUAL RECORDS</p>
+    <blockquote class="intro__quote" data-stage="3">
+      <p>“I stopped looking for meaning when I realized I was the one who had to create it.”</p>
+    </blockquote>
+  </div>
 
   <button class="intro__skip" id="introSkip" type="button">SKIP</button>
 </section>
 
-<!-- ============================================================ -->
-<!-- SITE CHROME (grain / vignette over the whole page) -->
-<!-- ============================================================ -->
 <div class="site-grain" aria-hidden="true"></div>
 
 <!-- ============================================================ -->
@@ -49,201 +54,200 @@
 <header class="nav" id="nav">
   <a href="#top" class="nav__mark">ANDUTZS</a>
 
-  <nav class="nav__index" aria-label="Section index">
-    <a href="#work"><span class="nav__num">01</span> WORK</a>
-    <a href="#about"><span class="nav__num">02</span> ABOUT</a>
-    <a href="#capabilities"><span class="nav__num">03</span> CAPABILITIES</a>
-    <a href="#process"><span class="nav__num">04</span> PROCESS</a>
-    <a href="#contact"><span class="nav__num">05</span> CONTACT</a>
+  <nav class="nav__index" aria-label="Archive index">
+    <a href="#work" data-magnetic><span>001</span> SELECTED WORK</a>
+    <a href="#document" data-magnetic><span>002</span> ARCHIVE DOCUMENT</a>
+    <a href="#index" data-magnetic><span>003</span> TECHNICAL INDEX</a>
+    <a href="#construction" data-magnetic><span>004</span> CONSTRUCTION</a>
+    <a href="#access" data-magnetic><span>005</span> ACCESS</a>
   </nav>
 
-  <button class="nav__toggle" id="navToggle" aria-label="Open menu" aria-expanded="false">
+  <button class="nav__toggle" id="navToggle" aria-label="Open archive index" aria-expanded="false">
     <span></span><span></span>
   </button>
 </header>
 
-<!-- ============================================================ -->
-<!-- HERO -->
-<!-- ============================================================ -->
 <main id="top">
-<section class="hero">
-  <div class="hero__frame">
-    <span class="hero__coord" id="heroClock">LOCAL TIME — --:--</span>
 
-    <h1 class="hero__title">
-      ANDUTZS
-      <span class="hero__role">ROBLOX BUILDER</span>
-    </h1>
-
-    <p class="hero__discipline">ENVIRONMENT — ARCHITECTURE — WORLD BUILDING</p>
-
-    <!-- EDIT: personal statement -->
-    <p class="hero__statement">I build spaces meant to feel lived in — rooms with weight, corridors with history, and skylines that hold together under scrutiny.</p>
+<!-- ============================================================ -->
+<!-- HERO — interactive blueprint composition -->
+<!-- ============================================================ -->
+<section class="hero" id="hero">
+  <div class="hero__grid" id="heroGrid" aria-hidden="true"></div>
+  <div class="hero__crosshair" id="heroCrosshair" aria-hidden="true">
+    <span></span><span></span>
   </div>
 
-  <!-- EDIT: metadata block — keep or change any of these lines -->
-  <dl class="hero__meta">
-    <div><dt>BASED IN</dt><dd>ROMANIA</dd></div>
-    <div><dt>FOCUS</dt><dd>ROBLOX BUILDING</dd></div>
-    <div><dt>SPECIALIZATION</dt><dd>ENVIRONMENT / ARCHITECTURE</dd></div>
-    <div><dt>STATUS</dt><dd>CURRENTLY BUILDING</dd></div>
-  </dl>
+  <div class="hero__annotation hero__annotation--tl">
+    <span class="mono">ARCHIVE 001</span>
+    <span class="mono dim">BUILDER</span>
+  </div>
+  <div class="hero__annotation hero__annotation--tr">
+    <span class="mono">ENVIRONMENT DESIGN</span>
+  </div>
+  <div class="hero__annotation hero__annotation--bl">
+    <span class="mono">ROBLOX STUDIO</span>
+  </div>
+  <div class="hero__annotation hero__annotation--br">
+    <span class="mono" id="heroClock">--:--</span>
+  </div>
+
+  <h1 class="hero__word" id="heroWord" aria-label="ANDUTZS">
+    <span>ANDU</span><span>TZS</span>
+  </h1>
+  <p class="hero__role">ROBLOX BUILDER — ENVIRONMENT ARTIST</p>
+
+  <!-- hidden discoveries: small markers with notes revealed on hover -->
+  <button class="marker" style="top:22%; left:14%" data-note="MATERIAL — CONCRETE, STEEL, GLASS" type="button" aria-label="Reveal note">+</button>
+  <button class="marker" style="top:68%; left:80%" data-note="LIGHT SOURCE — DIRECTIONAL, WARM" type="button" aria-label="Reveal note">+</button>
+  <button class="marker" style="top:80%; left:22%" data-note="SCALE — HUMAN-REFERENCED" type="button" aria-label="Reveal note">+</button>
 
   <div class="hero__scroll" aria-hidden="true">
-    <span>SCROLL</span>
+    <span>SCROLL TO EXPLORE</span>
     <div class="hero__scroll-line"></div>
   </div>
 </section>
 
 <!-- ============================================================ -->
-<!-- ABOUT -->
+<!-- SELECTED WORK — interactive project selection -->
 <!-- ============================================================ -->
-<section class="about" id="about">
-  <div class="about__label reveal">
-    <span class="section-num">02</span>
-    <span class="section-title">ABOUT THE BUILDER</span>
+<section class="work" id="work">
+  <div class="work__header reveal">
+    <span class="mono dim">001</span>
+    <span class="mono">SELECTED WORK</span>
   </div>
 
-  <div class="about__body reveal">
+  <!-- floating preview, positioned by script.js on hover -->
+  <div class="work__preview" id="workPreview" aria-hidden="true">
+    <div class="work__preview-media" id="workPreviewMedia"></div>
+  </div>
+
+  <!-- EDIT: to add/remove projects, edit the PROJECTS array in script.js -->
+  <div class="work__list" id="workList"></div>
+</section>
+
+<!-- ============================================================ -->
+<!-- FIELD STUDIES — horizontal moment -->
+<!-- ============================================================ -->
+<section class="studies" id="studies" aria-label="Field studies">
+  <div class="studies__pin">
+    <div class="studies__label mono">FIELD STUDIES — REFERENCE FRAGMENTS</div>
+    <div class="studies__track" id="studiesTrack"></div>
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<!-- ARCHIVE DOCUMENT — about, styled as a dossier entry -->
+<!-- ============================================================ -->
+<section class="document" id="document">
+  <div class="document__header reveal">
+    <span class="mono dim">002</span>
+    <span class="mono">ARCHIVE DOCUMENT</span>
+  </div>
+
+  <div class="document__card reveal">
+    <div class="document__meta">
+      <div><span class="mono dim">DESIGNATION</span><span class="mono">ANDUTZS</span></div>
+      <div><span class="mono dim">MEDIUM</span><span class="mono">ROBLOX STUDIO</span></div>
+      <div><span class="mono dim">STATUS</span><span class="mono">ACTIVE / BUILDING</span></div>
+    </div>
+
     <!-- EDIT: replace with your own introduction -->
-    <p class="about__lead">Every build starts as a question of scale — how tall does a ceiling need to be before a room stops feeling like a set and starts feeling like a place someone actually lives in.</p>
+    <p class="document__lead">Every build starts as a question of scale — how tall does a ceiling need to be before a room stops feeling like a set and starts feeling like a place someone actually lives in.</p>
     <p>I spend most of my time inside Roblox Studio thinking like an architect rather than a scripter: proportion first, then structure, then the small imperfections that make a space believable — worn edges, uneven lighting, corners that were clearly built by someone with a reason for building them that way.</p>
     <p>I'm still early in this, and I'd rather show a handful of spaces I actually care about than pad this page with things that didn't happen. What's here is what I've built.</p>
-  </div>
 
-  <div class="about__figure reveal">
-    <div class="media media--tall" data-fallback="PORTRAIT / ANDUTZS">
-      <img src="images/about.jpg" alt="Portrait or workspace photo of ANDUTZS" loading="lazy">
+    <div class="document__figure">
+      <div class="media" data-fallback="ARCHIVE PHOTO">
+        <img src="images/document.jpg" alt="Archive photo" loading="lazy">
+      </div>
     </div>
   </div>
 </section>
 
 <!-- ============================================================ -->
-<!-- WORK — populated by script.js from the PROJECTS array -->
+<!-- TECHNICAL INDEX — interactive capabilities -->
 <!-- ============================================================ -->
-<section class="work" id="work">
-  <div class="work__header reveal">
-    <span class="section-num">01</span>
-    <span class="section-title">WORK</span>
+<section class="index-section" id="index">
+  <div class="index-section__header reveal">
+    <span class="mono dim">003</span>
+    <span class="mono">TECHNICAL INDEX</span>
   </div>
 
-  <!-- EDIT: to add/remove projects, edit the PROJECTS array at the top of script.js -->
-  <div class="work__list" id="workList"></div>
+  <div class="index-section__body reveal">
+    <ul class="index-list" id="indexList"><!-- populated by script.js --></ul>
+
+    <div class="index-preview" id="indexPreview">
+      <div class="media" data-fallback="TECHNICAL DIAGRAM" id="indexPreviewMedia">
+        <img src="" alt="" loading="lazy">
+      </div>
+    </div>
+  </div>
 </section>
 
 <!-- ============================================================ -->
-<!-- CAPABILITIES -->
+<!-- CONSTRUCTION — process, drawn on scroll -->
 <!-- ============================================================ -->
-<section class="capabilities" id="capabilities">
-  <div class="capabilities__header reveal">
-    <span class="section-num">03</span>
-    <span class="section-title">CAPABILITIES</span>
+<section class="construction" id="construction">
+  <div class="construction__header reveal">
+    <span class="mono dim">004</span>
+    <span class="mono">CONSTRUCTION</span>
   </div>
 
-  <ul class="capabilities__list reveal">
-    <li><span class="capabilities__index">01</span>ENVIRONMENT BUILDING</li>
-    <li><span class="capabilities__index">02</span>ARCHITECTURE</li>
-    <li><span class="capabilities__index">03</span>FACILITY DESIGN</li>
-    <li><span class="capabilities__index">04</span>INTERIOR DESIGN</li>
-    <li><span class="capabilities__index">05</span>LANDSCAPE DESIGN</li>
-    <li><span class="capabilities__index">06</span>WORLD BUILDING</li>
-    <li><span class="capabilities__index">07</span>DETAILING</li>
-    <li><span class="capabilities__index">08</span>LIGHTING</li>
-    <li><span class="capabilities__index">09</span>COMPOSITION</li>
-    <li><span class="capabilities__index">10</span>ROBLOX STUDIO</li>
-  </ul>
+  <ol class="construction__list" id="constructionList"><!-- populated by script.js --></ol>
 </section>
 
 <!-- ============================================================ -->
-<!-- PROCESS -->
+<!-- ACCESS — final experience / contact -->
 <!-- ============================================================ -->
-<section class="process" id="process">
-  <div class="process__header reveal">
-    <span class="section-num">04</span>
-    <span class="section-title">PROCESS</span>
+<section class="access" id="access">
+  <div class="access__still">
+    <p>Still building.</p>
   </div>
 
-  <ol class="process__list">
-    <li class="process__item reveal">
-      <span class="process__step">01</span>
-      <div>
-        <h3>REFERENCE</h3>
-        <p>Study architecture, references, proportions and atmosphere before placing anything.</p>
-      </div>
-    </li>
-    <li class="process__item reveal">
-      <span class="process__step">02</span>
-      <div>
-        <h3>BLOCKOUT</h3>
-        <p>Establish scale, proportions and composition with rough geometry.</p>
-      </div>
-    </li>
-    <li class="process__item reveal">
-      <span class="process__step">03</span>
-      <div>
-        <h3>STRUCTURE</h3>
-        <p>Build the main architecture and the environment's supporting geometry.</p>
-      </div>
-    </li>
-    <li class="process__item reveal">
-      <span class="process__step">04</span>
-      <div>
-        <h3>DETAIL</h3>
-        <p>Add materials, props, small structures and believable imperfections.</p>
-      </div>
-    </li>
-    <li class="process__item reveal">
-      <span class="process__step">05</span>
-      <div>
-        <h3>ATMOSPHERE</h3>
-        <p>Lighting, composition and environmental storytelling tie the space together.</p>
-      </div>
-    </li>
-    <li class="process__item reveal">
-      <span class="process__step">06</span>
-      <div>
-        <h3>POLISH</h3>
-        <p>Final visual cleanup, optimization and presentation.</p>
-      </div>
-    </li>
-  </ol>
-</section>
-
-<!-- ============================================================ -->
-<!-- CONTACT -->
-<!-- ============================================================ -->
-<section class="contact" id="contact">
-  <div class="contact__inner reveal">
-    <span class="section-num">05</span>
-    <h2 class="contact__title">LET'S BUILD SOMETHING.</h2>
+  <div class="access__reveal">
+    <span class="mono dim">005</span>
+    <span class="mono">CONTACT / ACCESS</span>
 
     <!-- EDIT: replace href="#" with your real links -->
-    <ul class="contact__links">
-      <li><a href="#" data-placeholder="GITHUB">GITHUB</a></li>
-      <li><a href="#" data-placeholder="DISCORD">DISCORD</a></li>
-      <li><a href="#" data-placeholder="EMAIL">EMAIL</a></li>
+    <ul class="access__links">
+      <li><a href="#" data-magnetic>GITHUB</a></li>
+      <li><a href="#" data-magnetic>DISCORD</a></li>
+      <li><a href="#" data-magnetic>EMAIL</a></li>
     </ul>
   </div>
 </section>
+
 </main>
 
 <!-- ============================================================ -->
-<!-- PROJECT DETAIL VIEW (filled dynamically by script.js) -->
+<!-- PROJECT VIEW — full takeover, built dynamically -->
 <!-- ============================================================ -->
-<div class="detail" id="detail" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Project detail">
-  <div class="detail__scrim" id="detailScrim"></div>
-  <div class="detail__panel">
-    <button class="detail__close" id="detailClose" type="button" aria-label="Close project">CLOSE ✕</button>
-    <div class="detail__content" id="detailContent"></div>
+<div class="project-view" id="projectView" aria-hidden="true">
+  <div class="project-view__chrome">
+    <button class="project-view__close" id="projectClose" type="button">CLOSE ✕</button>
+    <span class="project-view__index mono" id="projectIndexLabel"></span>
+  </div>
+  <div class="project-view__scroll" id="projectScroll">
+    <div class="project-view__content" id="projectContent"></div>
   </div>
 </div>
 
+<!-- transition FLIP image, used to animate from preview into the project view -->
+<div class="transition-image" id="transitionImage" aria-hidden="true"></div>
+
 <!-- ============================================================ -->
-<!-- FOOTER -->
+<!-- LIGHTBOX — full-screen image viewer -->
 <!-- ============================================================ -->
-<footer class="footer">
-  <p>Still building.</p>
-</footer>
+<div class="lightbox" id="lightbox" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Image viewer">
+  <button class="lightbox__close" id="lightboxClose" type="button">CLOSE ✕</button>
+  <button class="lightbox__nav lightbox__nav--prev" id="lightboxPrev" type="button" aria-label="Previous image">‹</button>
+  <div class="lightbox__stage">
+    <img id="lightboxImage" src="" alt="">
+  </div>
+  <button class="lightbox__nav lightbox__nav--next" id="lightboxNext" type="button" aria-label="Next image">›</button>
+  <span class="lightbox__counter mono" id="lightboxCounter"></span>
+</div>
 
 <script src="script.js"></script>
 </body>
