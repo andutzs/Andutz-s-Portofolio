@@ -4,64 +4,215 @@
   const isTouch = window.matchMedia('(pointer: coarse)').matches;
   const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  /* ============================================================
+  /* ============================================================================
      PROJECT DATA
-     ============================================================ */
-  const PROJECTS = {
-    structure: {
-      title: 'Load-Bearing Study',
-      code: '01',
-      images: [
-        { src: 'images/project-01-main.jpg', markers: [
-          { x: 30, y: 45, label: 'STRUCTURE' },
-          { x: 68, y: 30, label: 'LIGHTING' } ] },
-        { src: 'images/project-01-02.jpg', markers: [
-          { x: 50, y: 60, label: 'DETAIL' } ] },
-        { src: 'images/project-01-03.jpg', markers: [
-          { x: 40, y: 40, label: 'COMPOSITION' } ] }
-      ],
-      preview: 'A residential shell testing a repeated column rhythm.'
-    },
-    interior: {
-      title: 'Occupied Rooms',
-      code: '02',
-      images: [
-        { src: 'images/project-02-main.jpg', markers: [{ x: 55, y: 50, label: 'LIGHTING' }] },
-        { src: 'images/project-02-02.jpg', markers: [{ x: 35, y: 35, label: 'DETAIL' }] }
-      ],
-      preview: 'Interior lighting studies — when a set becomes a room.'
-    },
-    facility: {
-      title: 'Working Ground',
-      code: '03',
-      images: [
-        { src: 'images/project-03-main.jpg', markers: [{ x: 60, y: 55, label: 'STRUCTURE' }] },
-        { src: 'images/project-03-02.jpg', markers: [{ x: 45, y: 40, label: 'COMPOSITION' }] }
-      ],
-      preview: 'An industrial block carried by circulation and signage.'
-    },
-    environment: {
-      title: 'Terrain Pass',
-      code: '04',
-      images: [
-        { src: 'images/project-04-main.jpg', markers: [{ x: 50, y: 65, label: 'LIGHTING' }] },
-        { src: 'images/project-04-02.jpg', markers: [{ x: 30, y: 30, label: 'DETAIL' }] }
-      ],
-      preview: 'Landscape work built around a single weather condition.'
-    },
-    detail: {
-      title: 'Close Reading',
-      code: '05',
-      images: [
-        { src: 'images/project-05-main.jpg', markers: [{ x: 50, y: 50, label: 'DETAIL' }] }
-      ],
-      preview: 'Trim, hardware, wear — a study in believable surfaces.'
-    }
-  };
+     ------------------------------------------------------------------------
+     To add a new project: copy one whole object below (from the opening { to
+     the closing },) and edit its fields. Nothing else in this file needs to
+     change — the blueprint hover-preview, the door transition, the project
+     index list, and the case-study panel are all built from this array.
 
-  /* ============================================================
+     FIELDS
+       id           unique slug, no spaces — used internally
+       number       display number, e.g. "01"
+       title        project name
+       role         YOUR role — do not leave invented, edit this per project
+       category     one of: STRUCTURE / INTERIOR / FACILITY / ENVIRONMENT / DETAIL
+                    (or your own — it's just a label)
+       year         e.g. "2026"
+       description  1–3 sentence summary
+       cover        path to the main/cover image, shown in previews
+       images       array of image paths for the full gallery (cover is usually
+                    images[0], but doesn't have to be)
+       link         optional — external URL (Roblox game link, etc). Set to
+                    null to hide the LINK row entirely.
+       collaborators optional — string, e.g. "Built with @otherbuilder". null to hide.
+       notes        optional — a short italic note under the description. null to hide.
+       featured     true = also appears as a hotspot node on the homepage blueprint
+                    (keep this to 5 or fewer so the blueprint stays uncluttered)
+       node         only needed if featured: true — {x, y} position matching an
+                    existing <g class="bp-node"> in index.html
+     ============================================================================ */
+
+  const PROJECTS = [
+
+    // =============================
+    // PROJECT 01
+    // =============================
+    {
+      id: 'structure', number: '01', title: 'Load-Bearing Study',
+      role: '[ROLE — EDIT ME]', category: 'STRUCTURE', year: '[YEAR]',
+      description: 'A residential shell built to test how far a repeated column rhythm can carry a facade before it reads as decoration instead of structure.',
+      cover: 'images/p01-1.jpg',
+      images: ['images/p01-1.jpg','images/p01-2.jpg','images/p01-3.jpg','images/p01-4.jpg','images/p01-5.jpg'],
+      link: null, collaborators: null, notes: null,
+      featured: true
+    },
+
+    // =============================
+    // PROJECT 02
+    // =============================
+    {
+      id: 'interior', number: '02', title: 'Occupied Rooms',
+      role: '[ROLE — EDIT ME]', category: 'INTERIOR', year: '[YEAR]',
+      description: 'Interior lighting studies focused on the moment a space stops feeling like a set piece and starts feeling inhabited.',
+      cover: 'images/p02-1.jpg',
+      images: ['images/p02-1.jpg','images/p02-2.jpg','images/p02-3.jpg','images/p02-4.jpg','images/p02-5.jpg'],
+      link: null, collaborators: null, notes: null,
+      featured: true
+    },
+
+    // =============================
+    // PROJECT 03
+    // =============================
+    {
+      id: 'facility', number: '03', title: 'Working Ground',
+      role: '[ROLE — EDIT ME]', category: 'FACILITY', year: '[YEAR]',
+      description: 'An industrial facility block — circulation and signage carrying most of the design weight instead of ornament.',
+      cover: 'images/p03-1.jpg',
+      images: ['images/p03-1.jpg','images/p03-2.jpg','images/p03-3.jpg','images/p03-4.jpg','images/p03-5.jpg'],
+      link: null, collaborators: null, notes: null,
+      featured: true
+    },
+
+    // =============================
+    // PROJECT 04
+    // =============================
+    {
+      id: 'environment', number: '04', title: 'Terrain Pass',
+      role: '[ROLE — EDIT ME]', category: 'ENVIRONMENT', year: '[YEAR]',
+      description: 'Landscape and atmosphere work built around a single weather condition, to see how much mood a terrain can hold on its own.',
+      cover: 'images/p04-1.jpg',
+      images: ['images/p04-1.jpg','images/p04-2.jpg','images/p04-3.jpg','images/p04-4.jpg','images/p04-5.jpg'],
+      link: null, collaborators: null, notes: null,
+      featured: true
+    },
+
+    // =============================
+    // PROJECT 05
+    // =============================
+    {
+      id: 'detail', number: '05', title: 'Close Reading',
+      role: '[ROLE — EDIT ME]', category: 'DETAIL', year: '[YEAR]',
+      description: 'Detail crops from earlier builds — trim, hardware, wear — collected as a study in what makes a surface believable up close.',
+      cover: 'images/p05-1.jpg',
+      images: ['images/p05-1.jpg','images/p05-2.jpg','images/p05-3.jpg','images/p05-4.jpg','images/p05-5.jpg'],
+      link: null, collaborators: null, notes: null,
+      featured: true
+    },
+
+    // =============================
+    // PROJECT 06 — not on the blueprint, index-only. Duplicate this pattern
+    // for anything you don't want cluttering the homepage.
+    // =============================
+    {
+      id: 'project-06', number: '06', title: '[PROJECT TITLE]',
+      role: '[ROLE — EDIT ME]', category: 'STRUCTURE', year: '[YEAR]',
+      description: '[Short description of the project goes here.]',
+      cover: 'images/p06-1.jpg',
+      images: ['images/p06-1.jpg','images/p06-2.jpg','images/p06-3.jpg','images/p06-4.jpg','images/p06-5.jpg'],
+      link: null, collaborators: null, notes: null,
+      featured: false
+    },
+
+    // =============================
+    // PROJECT 07
+    // =============================
+    {
+      id: 'project-07', number: '07', title: '[PROJECT TITLE]',
+      role: '[ROLE — EDIT ME]', category: 'INTERIOR', year: '[YEAR]',
+      description: '[Short description of the project goes here.]',
+      cover: 'images/p07-1.jpg',
+      images: ['images/p07-1.jpg','images/p07-2.jpg','images/p07-3.jpg','images/p07-4.jpg','images/p07-5.jpg'],
+      link: null, collaborators: null, notes: null,
+      featured: false
+    },
+
+    // =============================
+    // PROJECT 08
+    // =============================
+    {
+      id: 'project-08', number: '08', title: '[PROJECT TITLE]',
+      role: '[ROLE — EDIT ME]', category: 'FACILITY', year: '[YEAR]',
+      description: '[Short description of the project goes here.]',
+      cover: 'images/p08-1.jpg',
+      images: ['images/p08-1.jpg','images/p08-2.jpg','images/p08-3.jpg','images/p08-4.jpg','images/p08-5.jpg'],
+      link: null, collaborators: null, notes: null,
+      featured: false
+    },
+
+    // =============================
+    // PROJECT 09
+    // =============================
+    {
+      id: 'project-09', number: '09', title: '[PROJECT TITLE]',
+      role: '[ROLE — EDIT ME]', category: 'ENVIRONMENT', year: '[YEAR]',
+      description: '[Short description of the project goes here.]',
+      cover: 'images/p09-1.jpg',
+      images: ['images/p09-1.jpg','images/p09-2.jpg','images/p09-3.jpg','images/p09-4.jpg','images/p09-5.jpg'],
+      link: null, collaborators: null, notes: null,
+      featured: false
+    },
+
+    // =============================
+    // PROJECT 10
+    // =============================
+    {
+      id: 'project-10', number: '10', title: '[PROJECT TITLE]',
+      role: '[ROLE — EDIT ME]', category: 'DETAIL', year: '[YEAR]',
+      description: '[Short description of the project goes here.]',
+      cover: 'images/p10-1.jpg',
+      images: ['images/p10-1.jpg','images/p10-2.jpg','images/p10-3.jpg','images/p10-4.jpg','images/p10-5.jpg'],
+      link: null, collaborators: null, notes: null,
+      featured: false
+    }
+
+    // To add PROJECT 11: copy the block above (including the comma before it),
+    // paste it here, bump the numbers, and swap in your images. That's it —
+    // it will appear in the project index automatically.
+  ];
+
+  const PROJECTS_BY_ID = Object.fromEntries(PROJECTS.map(p => [p.id, p]));
+
+  /* ============================================================================
+     SNAPSHOT DATA
+     ------------------------------------------------------------------------
+     Quick visual moments — not full case studies. To add one, copy a line
+     and edit the src/caption. The grid and the viewer are both built from
+     this array automatically.
+     ============================================================================ */
+
+  const SNAPSHOTS = [
+    { src: 'images/snap-1.jpg',  caption: 'SNAPSHOT 001' },
+    { src: 'images/snap-2.jpg',  caption: 'SNAPSHOT 002' },
+    { src: 'images/snap-3.jpg',  caption: 'SNAPSHOT 003' },
+    { src: 'images/snap-4.jpg',  caption: 'SNAPSHOT 004' },
+    { src: 'images/snap-5.jpg',  caption: 'SNAPSHOT 005' },
+    { src: 'images/snap-6.jpg',  caption: 'SNAPSHOT 006' },
+    { src: 'images/snap-7.jpg',  caption: 'SNAPSHOT 007' },
+    { src: 'images/snap-8.jpg',  caption: 'SNAPSHOT 008' },
+    { src: 'images/snap-9.jpg',  caption: 'SNAPSHOT 009' },
+    { src: 'images/snap-10.jpg', caption: 'SNAPSHOT 010' },
+    { src: 'images/snap-11.jpg', caption: 'SNAPSHOT 011' },
+    { src: 'images/snap-12.jpg', caption: 'SNAPSHOT 012' },
+    { src: 'images/snap-13.jpg', caption: 'SNAPSHOT 013' },
+    { src: 'images/snap-14.jpg', caption: 'SNAPSHOT 014' },
+    { src: 'images/snap-15.jpg', caption: 'SNAPSHOT 015' },
+    { src: 'images/snap-16.jpg', caption: 'SNAPSHOT 016' },
+    { src: 'images/snap-17.jpg', caption: 'SNAPSHOT 017' },
+    { src: 'images/snap-18.jpg', caption: 'SNAPSHOT 018' },
+    { src: 'images/snap-19.jpg', caption: 'SNAPSHOT 019' },
+    { src: 'images/snap-20.jpg', caption: 'SNAPSHOT 020' },
+    { src: 'images/snap-21.jpg', caption: 'SNAPSHOT 021' },
+    { src: 'images/snap-22.jpg', caption: 'SNAPSHOT 022' },
+    { src: 'images/snap-23.jpg', caption: 'SNAPSHOT 023' },
+    { src: 'images/snap-24.jpg', caption: 'SNAPSHOT 024' }
+    // add more lines here — the grid has no fixed limit
+  ];
+
+  /* ============================================================================
      INTRO SEQUENCE
-     ============================================================ */
+     ============================================================================ */
   const intro = document.getElementById('intro');
   const introBar = document.getElementById('introBar');
   const introSkip = document.getElementById('introSkip');
@@ -79,9 +230,9 @@
   const introTimer = setTimeout(endIntro, INTRO_MS);
   introSkip.addEventListener('click', () => { clearTimeout(introTimer); endIntro(); });
 
-  /* ============================================================
+  /* ============================================================================
      CUSTOM CURSOR
-     ============================================================ */
+     ============================================================================ */
   const cursor = document.getElementById('cursor');
   const cursorLabel = document.getElementById('cursorLabel');
 
@@ -114,15 +265,17 @@
       const t = e.target.closest('[data-cursor]');
       if (t) { setCursorState(t.getAttribute('data-cursor')); return; }
       if (e.target.closest('.bp-node')) { setCursorState('EXPLORE'); return; }
-      if (e.target.closest('.project-view-btn, .project-media')) { setCursorState('VIEW'); return; }
+      if (e.target.closest('.project-row')) { setCursorState('OPEN'); return; }
+      if (e.target.closest('.snapshot-tile')) { setCursorState('VIEW'); return; }
+      if (e.target.closest('.case-gallery img')) { setCursorState('VIEW'); return; }
       if (e.target.closest('a, button')) { setCursorState('OPEN'); return; }
       setCursorState(null);
     });
   }
 
-  /* ============================================================
+  /* ============================================================================
      NAV
-     ============================================================ */
+     ============================================================================ */
   const navToggle = document.getElementById('navToggle');
   const navIndex = document.getElementById('navIndex');
   navToggle.addEventListener('click', () => {
@@ -147,9 +300,9 @@
     }
   });
 
-  /* ============================================================
-     HERO PARALLAX + BLUEPRINT NODES
-     ============================================================ */
+  /* ============================================================================
+     HERO PARALLAX + BLUEPRINT NODES (featured projects only)
+     ============================================================================ */
   const heroStage = document.getElementById('heroStage');
   const bpFar = document.querySelector('.bp-far');
   const bpMid = document.querySelector('.bp-mid');
@@ -178,13 +331,13 @@
 
   document.querySelectorAll('.bp-node').forEach(node => {
     const id = node.getAttribute('data-node');
-    const data = PROJECTS[id];
+    const data = PROJECTS_BY_ID[id];
     if (!data) return;
 
     function showPreview(e){
       preview.classList.add('is-visible');
-      previewImg.style.backgroundImage = `url(${data.images[0].src})`;
-      previewText.textContent = `${data.code} / ${data.title.toUpperCase()}`;
+      previewImg.style.backgroundImage = `url(${data.cover})`;
+      previewText.textContent = `${data.number} / ${data.title.toUpperCase()}`;
       movePreview(e);
     }
     function movePreview(e){
@@ -202,44 +355,48 @@
     node.addEventListener('focus', showPreview);
     node.addEventListener('blur', hidePreview);
 
-    node.addEventListener('click', () => openProjectFromNode(id, node));
+    node.addEventListener('click', () => openProjectFromPoint(id, screenPointForNode(node)));
     node.addEventListener('keydown', (e) => {
-      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openProjectFromNode(id, node); }
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openProjectFromPoint(id, screenPointForNode(node)); }
     });
   });
 
-  /* ============================================================
-     DOOR TRANSITION — blueprint node -> project section
-     ============================================================ */
-  const door = document.getElementById('door');
-  const doorPanel = document.getElementById('doorPanel');
-
-  function openProjectFromNode(id, nodeEl){
-    const data = PROJECTS[id];
-    const target = document.getElementById('project-' + id);
-    if (!data || !target) return;
-
-    // find the node's screen position from its circle
+  function screenPointForNode(nodeEl){
     const circle = nodeEl.querySelector('.node-halo');
     const svg = document.getElementById('blueprint');
     const pt = svg.createSVGPoint();
     const bbox = circle.getBBox();
     pt.x = bbox.x + bbox.width / 2;
     pt.y = bbox.y + bbox.height / 2;
-    const screenPt = pt.matrixTransform(svg.getScreenCTM());
+    return pt.matrixTransform(svg.getScreenCTM());
+  }
 
-    doorPanel.style.backgroundImage = `url(${data.images[0].src})`;
+  /* ============================================================================
+     DOOR TRANSITION — expands from a screen point into a full-bleed image,
+     then opens the project case-study panel underneath it.
+     ============================================================================ */
+  const door = document.getElementById('door');
+  const doorPanel = document.getElementById('doorPanel');
+
+  function openProjectFromPoint(id, screenPt){
+    const data = PROJECTS_BY_ID[id];
+    if (!data) return;
+
+    if (prefersReduced) { openCasePanel(id); return; }
+
+    doorPanel.style.backgroundImage = `url(${data.cover})`;
     doorPanel.style.left = screenPt.x + 'px';
     doorPanel.style.top = screenPt.y + 'px';
     doorPanel.style.width = '10px';
     doorPanel.style.height = '10px';
-    doorPanel.style.transform = 'translate(-50%,-50%) scale(1)';
+    doorPanel.style.transform = 'translate(-50%,-50%)';
     doorPanel.style.transition = 'none';
+    doorPanel.style.opacity = '1';
     door.classList.add('is-animating');
 
     requestAnimationFrame(() => {
       requestAnimationFrame(() => {
-        doorPanel.style.transition = `width .7s var(--ease), height .7s var(--ease), left .7s var(--ease), top .7s var(--ease), opacity .7s var(--ease)`;
+        doorPanel.style.transition = `width .7s var(--ease), height .7s var(--ease), left .7s var(--ease), top .7s var(--ease)`;
         doorPanel.style.left = '50%';
         doorPanel.style.top = '50%';
         doorPanel.style.width = '100vw';
@@ -247,27 +404,23 @@
       });
     });
 
-    setTimeout(() => {
-      target.scrollIntoView({ behavior: 'auto', block: 'center' });
-      target.classList.add('is-entered');
-    }, 680);
+    setTimeout(() => { openCasePanel(id); }, 680);
 
     setTimeout(() => {
-      doorPanel.style.transition = 'opacity .5s var(--ease)';
+      doorPanel.style.transition = 'opacity .4s var(--ease)';
       doorPanel.style.opacity = '0';
-    }, 760);
+    }, 780);
 
     setTimeout(() => {
       door.classList.remove('is-animating');
-      doorPanel.style.opacity = '';
       doorPanel.style.width = '10px';
       doorPanel.style.height = '10px';
-    }, 1300);
+    }, 1250);
   }
 
-  /* ============================================================
+  /* ============================================================================
      PUZZLE MARKERS
-     ============================================================ */
+     ============================================================================ */
   const found = new Set();
   const unlockToast = document.getElementById('unlockToast');
   let toastTimer = null;
@@ -306,9 +459,148 @@
     document.querySelector('.access').appendChild(note);
   }
 
-  /* ============================================================
+  /* ============================================================================
+     PROJECT INDEX (renders the full PROJECTS list)
+     ============================================================================ */
+  const projectIndexEl = document.getElementById('projectIndex');
+  const rowPreview = document.createElement('div');
+  rowPreview.className = 'row-preview';
+  rowPreview.innerHTML = '<div class="row-preview-img"></div>';
+  document.body.appendChild(rowPreview);
+  const rowPreviewImg = rowPreview.querySelector('.row-preview-img');
+
+  PROJECTS.forEach(p => {
+    const row = document.createElement('div');
+    row.className = 'project-row';
+    row.setAttribute('tabindex', '0');
+    row.setAttribute('role', 'button');
+    row.setAttribute('aria-label', `Open project ${p.number}: ${p.title}`);
+    row.innerHTML = `
+      <span class="row-num">${p.number}</span>
+      <span class="row-cat">${p.category}</span>
+      <span class="row-title">${p.title}</span>
+      <span class="row-year">${p.year}</span>
+    `;
+    row.addEventListener('mouseenter', () => {
+      rowPreviewImg.style.backgroundImage = `url(${p.cover})`;
+      rowPreview.classList.add('is-visible');
+    });
+    row.addEventListener('mousemove', (e) => {
+      rowPreview.style.left = Math.min(window.innerWidth - 240, e.clientX + 24) + 'px';
+      rowPreview.style.top = Math.min(window.innerHeight - 180, e.clientY + 24) + 'px';
+    });
+    row.addEventListener('mouseleave', () => rowPreview.classList.remove('is-visible'));
+    row.addEventListener('click', () => openCasePanel(p.id));
+    row.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openCasePanel(p.id); }
+    });
+    projectIndexEl.appendChild(row);
+  });
+
+  /* ============================================================================
+     PROJECT CASE STUDY PANEL
+     ============================================================================ */
+  const casePanel = document.getElementById('casePanel');
+  const caseClose = document.getElementById('caseClose');
+  const caseEyebrow = document.getElementById('caseEyebrow');
+  const caseTitle = document.getElementById('caseTitle');
+  const caseRole = document.getElementById('caseRole');
+  const caseCategory = document.getElementById('caseCategory');
+  const caseYear = document.getElementById('caseYear');
+  const caseLinkWrap = document.getElementById('caseLinkWrap');
+  const caseLink = document.getElementById('caseLink');
+  const caseDesc = document.getElementById('caseDesc');
+  const caseNotes = document.getElementById('caseNotes');
+  const caseCollab = document.getElementById('caseCollab');
+  const caseGallery = document.getElementById('caseGallery');
+  const caseCount = document.getElementById('caseCount');
+  const casePrev = document.getElementById('casePrev');
+  const caseNext = document.getElementById('caseNext');
+
+  function openCasePanel(id){
+    const p = PROJECTS_BY_ID[id];
+    if (!p) return;
+
+    caseEyebrow.textContent = `PROJECT ${p.number}`;
+    caseTitle.textContent = p.title;
+    caseRole.textContent = p.role;
+    caseCategory.textContent = p.category;
+    caseYear.textContent = p.year;
+
+    if (p.link) {
+      caseLink.href = p.link;
+      caseLinkWrap.classList.add('is-shown');
+    } else {
+      caseLinkWrap.classList.remove('is-shown');
+    }
+
+    caseDesc.textContent = p.description;
+    caseNotes.textContent = p.notes || '';
+    caseCollab.textContent = p.collaborators || '';
+
+    caseGallery.innerHTML = '';
+    p.images.forEach((src, i) => {
+      const fig = document.createElement('figure');
+      const img = document.createElement('img');
+      img.src = src;
+      img.alt = `${p.title} — image ${i + 1}`;
+      img.loading = 'lazy';
+      img.addEventListener('click', () => openViewer(p.images.map(s => ({ src: s })), i, p.title));
+      fig.appendChild(img);
+      caseGallery.appendChild(fig);
+    });
+
+    const idx = PROJECTS.findIndex(pp => pp.id === id);
+    caseCount.textContent = `${p.number} / ${String(PROJECTS.length).padStart(2, '0')}`;
+    casePanel.dataset.index = idx;
+
+    casePanel.classList.add('is-open');
+    casePanel.setAttribute('aria-hidden', 'false');
+    casePanel.querySelector('.case-scroll').scrollTop = 0;
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closeCasePanel(){
+    casePanel.classList.remove('is-open');
+    casePanel.setAttribute('aria-hidden', 'true');
+    document.body.style.overflow = '';
+  }
+
+  caseClose.addEventListener('click', closeCasePanel);
+  casePrev.addEventListener('click', () => {
+    let idx = Number(casePanel.dataset.index || 0);
+    idx = (idx - 1 + PROJECTS.length) % PROJECTS.length;
+    openCasePanel(PROJECTS[idx].id);
+  });
+  caseNext.addEventListener('click', () => {
+    let idx = Number(casePanel.dataset.index || 0);
+    idx = (idx + 1) % PROJECTS.length;
+    openCasePanel(PROJECTS[idx].id);
+  });
+  document.addEventListener('keydown', (e) => {
+    if (!casePanel.classList.contains('is-open')) return;
+    if (e.key === 'Escape') closeCasePanel();
+  });
+
+  /* ============================================================================
+     SNAPSHOTS GRID (renders the full SNAPSHOTS array)
+     ============================================================================ */
+  const snapshotGridEl = document.getElementById('snapshotGrid');
+  SNAPSHOTS.forEach((s, i) => {
+    const tile = document.createElement('div');
+    tile.className = 'snapshot-tile';
+    tile.setAttribute('tabindex', '0');
+    tile.setAttribute('role', 'button');
+    tile.setAttribute('aria-label', `View ${s.caption}`);
+    tile.innerHTML = `<span class="snapshot-num">${String(i + 1).padStart(2, '0')}</span><img src="${s.src}" alt="${s.caption}" loading="lazy">`;
+    tile.addEventListener('click', () => openViewer(SNAPSHOTS, i, 'SNAPSHOT'));
+    tile.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openViewer(SNAPSHOTS, i, 'SNAPSHOT'); } });
+    snapshotGridEl.appendChild(tile);
+  });
+
+  /* ============================================================================
      CONSTRUCTION SEQUENCE (scroll-driven)
-     ============================================================ */
+     ============================================================================ */
   const constructionSection = document.querySelector('.construction');
   const stages = ['reference','blockout','structure','detail','atmosphere','polish'];
   const caption = document.getElementById('constructionCaption');
@@ -329,9 +621,9 @@
   window.addEventListener('scroll', () => requestAnimationFrame(updateConstruction), { passive: true });
   updateConstruction();
 
-  /* ============================================================
+  /* ============================================================================
      REVEAL ON SCROLL (light touch — headings/copy blocks only)
-     ============================================================ */
+     ============================================================================ */
   const revealTargets = document.querySelectorAll('.section-title, .doc-text, .doc-facts, .capability-index, .access-title');
   revealTargets.forEach(el => el.classList.add('reveal'));
   const io = new IntersectionObserver((entries) => {
@@ -341,9 +633,13 @@
   }, { threshold: 0.2 });
   revealTargets.forEach(el => io.observe(el));
 
-  /* ============================================================
-     IMAGE VIEWER
-     ============================================================ */
+  /* ============================================================================
+     IMAGE VIEWER — generic full-screen browser.
+     openViewer(collection, index, labelPrefix)
+       collection: array of { src, markers?: [{x,y,label}] }
+       labelPrefix: string shown before the "N / total" count, e.g. a project
+                    title or "SNAPSHOT"
+     ============================================================================ */
   const viewer = document.getElementById('viewer');
   const viewerImg = document.getElementById('viewerImg');
   const viewerCount = document.getElementById('viewerCount');
@@ -352,11 +648,12 @@
   const viewerPrev = document.getElementById('viewerPrev');
   const viewerNext = document.getElementById('viewerNext');
 
-  let currentProject = null, currentIndex = 0;
+  let currentCollection = null, currentIndex = 0, currentLabel = '';
 
-  function openViewer(projectId, index = 0){
-    currentProject = projectId;
+  function openViewer(collection, index, labelPrefix){
+    currentCollection = collection;
     currentIndex = index;
+    currentLabel = labelPrefix;
     viewer.classList.add('is-open');
     viewer.setAttribute('aria-hidden', 'false');
     document.body.style.overflow = 'hidden';
@@ -366,18 +663,17 @@
   function closeViewer(){
     viewer.classList.remove('is-open');
     viewer.setAttribute('aria-hidden', 'true');
-    document.body.style.overflow = '';
+    document.body.style.overflow = casePanel.classList.contains('is-open') ? 'hidden' : '';
   }
 
   function renderViewer(){
-    const data = PROJECTS[currentProject];
-    if (!data) return;
-    const item = data.images[currentIndex];
+    if (!currentCollection) return;
+    const item = currentCollection[currentIndex];
     viewerImg.classList.remove('is-shown');
     const swap = () => {
       viewerImg.src = item.src;
-      viewerImg.alt = `${data.title} — image ${currentIndex + 1}`;
-      viewerCount.textContent = `${String(currentIndex + 1).padStart(2,'0')} / ${String(data.images.length).padStart(2,'0')}`;
+      viewerImg.alt = item.caption || `${currentLabel} — image ${currentIndex + 1}`;
+      viewerCount.textContent = `${currentLabel ? currentLabel + ' — ' : ''}${String(currentIndex + 1).padStart(2,'0')} / ${String(currentCollection.length).padStart(2,'0')}`;
       viewerMarkers.innerHTML = '';
       (item.markers || []).forEach(mk => {
         const dot = document.createElement('div');
@@ -392,26 +688,14 @@
     setTimeout(swap, 120);
   }
 
-  document.querySelectorAll('[data-open-viewer]').forEach(btn => {
-    btn.addEventListener('click', () => openViewer(btn.getAttribute('data-project'), 0));
-  });
-  document.querySelectorAll('.project-img').forEach(img => {
-    img.addEventListener('click', () => {
-      const project = img.closest('.project').getAttribute('data-project');
-      openViewer(project, 0);
-    });
-  });
-
   viewerClose.addEventListener('click', closeViewer);
   viewer.addEventListener('click', (e) => { if (e.target === viewer) closeViewer(); });
   viewerPrev.addEventListener('click', () => {
-    const data = PROJECTS[currentProject];
-    currentIndex = (currentIndex - 1 + data.images.length) % data.images.length;
+    currentIndex = (currentIndex - 1 + currentCollection.length) % currentCollection.length;
     renderViewer();
   });
   viewerNext.addEventListener('click', () => {
-    const data = PROJECTS[currentProject];
-    currentIndex = (currentIndex + 1) % data.images.length;
+    currentIndex = (currentIndex + 1) % currentCollection.length;
     renderViewer();
   });
   document.addEventListener('keydown', (e) => {

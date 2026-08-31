@@ -36,9 +36,10 @@
   </button>
   <div class="nav-index" id="navIndex">
     <a href="#work"><span class="idx">01</span> WORK</a>
-    <a href="#archive"><span class="idx">02</span> ARCHIVE</a>
-    <a href="#build"><span class="idx">03</span> BUILD</a>
-    <a href="#access"><span class="idx">04</span> ACCESS</a>
+    <a href="#snapshots"><span class="idx">02</span> SNAPSHOTS</a>
+    <a href="#archive"><span class="idx">03</span> ARCHIVE</a>
+    <a href="#build"><span class="idx">04</span> BUILD</a>
+    <a href="#access"><span class="idx">05</span> ACCESS</a>
   </div>
 </nav>
 
@@ -140,72 +141,24 @@
 <!-- ================= WORK ================= -->
 <main>
 <section class="section work" id="work">
-  <p class="section-eyebrow">01 SELECTED WORK</p>
-  <h2 class="section-title">FIELD STUDIES — REFERENCE FRAGMENTS</h2>
-  <p class="section-hint">Return to the blueprint above and select a node to open a project.</p>
+  <p class="section-eyebrow">01 PROJECT INDEX</p>
+  <h2 class="section-title">THE FULL ARCHIVE</h2>
+  <p class="section-hint">Every project lives here. The blueprint above surfaces five of them — this index holds all of them. Hover a row for a preview, click to open the case study.</p>
 
-  <div class="project-list" id="projectList">
-    <!-- populated by script.js from PROJECTS data, but present as real markup for no-js fallback -->
-    <article class="project" data-project="structure" id="project-structure">
-      <div class="project-media">
-        <img src="images/project-01-main.jpg" alt="Structure — main image" loading="lazy" class="project-img" data-index="0">
-      </div>
-      <div class="project-copy">
-        <p class="project-eyebrow">01 / STRUCTURE</p>
-        <h3>Load-Bearing Study</h3>
-        <p>A residential shell built to test how far a repeated column rhythm can carry a facade before it reads as decoration instead of structure.</p>
-        <button class="project-view-btn" data-open-viewer data-project="structure">VIEW IMAGES</button>
-      </div>
-    </article>
+  <!-- Rendered by script.js from the PROJECTS array. Rows are generated automatically —
+       to add a project, duplicate an entry in the PROJECTS array in script.js. Nothing
+       here needs to be hand-edited. -->
+  <div class="project-index" id="projectIndex"></div>
+</section>
 
-    <article class="project" data-project="interior" id="project-interior">
-      <div class="project-media">
-        <img src="images/project-02-main.jpg" alt="Interior — main image" loading="lazy" class="project-img" data-index="0">
-      </div>
-      <div class="project-copy">
-        <p class="project-eyebrow">02 / INTERIOR</p>
-        <h3>Occupied Rooms</h3>
-        <p>Interior lighting studies focused on the moment a space stops feeling like a set piece and starts feeling inhabited.</p>
-        <button class="project-view-btn" data-open-viewer data-project="interior">VIEW IMAGES</button>
-      </div>
-    </article>
+<!-- ================= SNAPSHOTS ================= -->
+<section class="section snapshots" id="snapshots">
+  <p class="section-eyebrow">02 SNAPSHOTS</p>
+  <h2 class="section-title">CONTACT SHEET</h2>
+  <p class="section-hint">Quick pieces of work that aren't full case studies — a visual archive to browse in one pass.</p>
 
-    <article class="project" data-project="facility" id="project-facility">
-      <div class="project-media">
-        <img src="images/project-03-main.jpg" alt="Facility — main image" loading="lazy" class="project-img" data-index="0">
-      </div>
-      <div class="project-copy">
-        <p class="project-eyebrow">03 / FACILITY</p>
-        <h3>Working Ground</h3>
-        <p>An industrial facility block — circulation and signage carrying most of the design weight instead of ornament.</p>
-        <button class="project-view-btn" data-open-viewer data-project="facility">VIEW IMAGES</button>
-      </div>
-    </article>
-
-    <article class="project" data-project="environment" id="project-environment">
-      <div class="project-media">
-        <img src="images/project-04-main.jpg" alt="Environment — main image" loading="lazy" class="project-img" data-index="0">
-      </div>
-      <div class="project-copy">
-        <p class="project-eyebrow">04 / ENVIRONMENT</p>
-        <h3>Terrain Pass</h3>
-        <p>Landscape and atmosphere work built around a single weather condition, to see how much mood a terrain can hold on its own.</p>
-        <button class="project-view-btn" data-open-viewer data-project="environment">VIEW IMAGES</button>
-      </div>
-    </article>
-
-    <article class="project" data-project="detail" id="project-detail">
-      <div class="project-media">
-        <img src="images/project-05-main.jpg" alt="Detail — main image" loading="lazy" class="project-img" data-index="0">
-      </div>
-      <div class="project-copy">
-        <p class="project-eyebrow">05 / DETAIL</p>
-        <h3>Close Reading</h3>
-        <p>Detail crops from earlier builds — trim, hardware, wear — collected as a study in what makes a surface believable up close.</p>
-        <button class="project-view-btn" data-open-viewer data-project="detail">VIEW IMAGES</button>
-      </div>
-    </article>
-  </div>
+  <!-- Rendered by script.js from the SNAPSHOTS array. Add an entry there to add a tile here. -->
+  <div class="snapshot-grid" id="snapshotGrid"></div>
 </section>
 
 <!-- ================= CONSTRUCTION ================= -->
@@ -294,6 +247,34 @@
 <!-- ================= PROJECT TRANSITION OVERLAY ================= -->
 <div class="door" id="door" aria-hidden="true">
   <div class="door-panel" id="doorPanel"></div>
+</div>
+
+<!-- ================= PROJECT CASE STUDY PANEL ================= -->
+<div class="case" id="casePanel" aria-hidden="true" role="dialog" aria-modal="true">
+  <div class="case-scroll">
+    <div class="case-head">
+      <button class="case-close" id="caseClose" aria-label="Close project">CLOSE ✕</button>
+      <p class="case-eyebrow" id="caseEyebrow">PROJECT 01</p>
+      <h2 class="case-title" id="caseTitle">—</h2>
+      <div class="case-meta">
+        <div><dt>ROLE</dt><dd id="caseRole">—</dd></div>
+        <div><dt>CATEGORY</dt><dd id="caseCategory">—</dd></div>
+        <div><dt>YEAR</dt><dd id="caseYear">—</dd></div>
+        <div id="caseLinkWrap" class="case-meta-link"><dt>LINK</dt><dd><a id="caseLink" href="#" target="_blank" rel="noopener">VIEW</a></dd></div>
+      </div>
+      <p class="case-desc" id="caseDesc">—</p>
+      <p class="case-notes" id="caseNotes"></p>
+      <p class="case-collab" id="caseCollab"></p>
+    </div>
+
+    <div class="case-gallery" id="caseGallery"></div>
+
+    <div class="case-foot">
+      <button class="case-pager" id="casePrev">‹ PREV</button>
+      <span class="case-count" id="caseCount">01 / 10</span>
+      <button class="case-pager" id="caseNext">NEXT ›</button>
+    </div>
+  </div>
 </div>
 
 <!-- ================= IMAGE VIEWER ================= -->

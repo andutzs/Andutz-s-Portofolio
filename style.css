@@ -243,28 +243,118 @@ body.has-cursor .cursor{ display:block; }
 .reveal.is-in{ opacity:1; transform:none; }
 
 /* ==========================================================================
-   WORK / PROJECTS
+   PROJECT INDEX (all projects — full archive)
    ========================================================================== */
-.project-list{ display:flex; flex-direction:column; gap: 130px; }
-.project{ display:grid; grid-template-columns: 1.3fr 1fr; gap: 56px; align-items:center; }
-.project:nth-child(even){ direction: rtl; }
-.project:nth-child(even) > *{ direction: ltr; }
-.project-media{ position: relative; overflow:hidden; border:1px solid var(--line); background: var(--bg-2); }
-.project-img{ width:100%; height:auto; aspect-ratio: 4/3; object-fit: cover; transform: scale(1.02); transition: transform .8s var(--ease), filter .8s var(--ease); filter: grayscale(.15) contrast(1.02); }
-.project-media:hover .project-img{ transform: scale(1.08); filter: grayscale(0) contrast(1.05); }
-.project-eyebrow{ font-family: var(--font-mono); font-size:11px; letter-spacing:.15em; color: var(--accent); margin:0 0 12px; }
-.project-copy h3{ font-family: var(--font-display); font-size: clamp(24px,2.6vw,34px); margin: 0 0 14px; font-weight:600; }
-.project-copy p{ color: var(--ink-dim); max-width: 46ch; }
-.project-view-btn{
-  margin-top: 18px; background:none; border:1px solid var(--line); color: var(--ink);
-  font-family: var(--font-mono); font-size:11px; letter-spacing:.15em;
-  padding: 12px 18px; cursor:pointer; transition: border-color .25s, color .25s;
+.project-index{ border-top:1px solid var(--line); }
+.project-row{
+  display:flex; align-items:baseline; gap: 26px;
+  padding: 22px 4px; border-bottom:1px solid var(--line);
+  cursor:pointer; position:relative;
 }
-.project-view-btn:hover{ border-color: var(--accent); color: var(--accent); }
+.project-row .row-num{ font-family: var(--font-mono); font-size:12px; color: var(--ink-faint); width: 28px; flex-shrink:0; }
+.project-row .row-cat{ font-family: var(--font-mono); font-size:11px; letter-spacing:.12em; color: var(--ink-dim); width: 130px; flex-shrink:0; transition: color .25s; }
+.project-row .row-title{ font-family: var(--font-display); font-size: clamp(18px,2vw,26px); font-weight:500; color: var(--ink); transition: transform .3s var(--ease), color .25s; flex:1; }
+.project-row .row-year{ font-family: var(--font-mono); font-size:11px; color: var(--ink-faint); flex-shrink:0; }
+.project-row:hover{ background: rgba(168,127,73,.04); }
+.project-row:hover .row-cat{ color: var(--accent); }
+.project-row:hover .row-title{ transform: translateX(10px); color: var(--accent); }
 
-@media (max-width: 860px){
-  .project{ grid-template-columns: 1fr; direction: ltr !important; }
-  .project:nth-child(even) > *{ direction: ltr; }
+.row-preview{
+  position: fixed; z-index: 400; width: 220px; pointer-events:none;
+  opacity:0; transform: translateY(8px); transition: opacity .2s var(--ease), transform .2s var(--ease);
+}
+.row-preview.is-visible{ opacity:1; transform:none; }
+.row-preview-img{ width:100%; aspect-ratio:4/3; background-size:cover; background-position:center; border:1px solid var(--line); background-color: var(--bg-2); }
+
+/* ==========================================================================
+   SNAPSHOTS — editorial masonry contact sheet
+   ========================================================================== */
+.snapshot-grid{
+  column-count: 4; column-gap: 14px;
+}
+.snapshot-tile{
+  break-inside: avoid; margin-bottom: 14px; position:relative; overflow:hidden;
+  border: 1px solid var(--line); cursor:pointer; background: var(--bg-2);
+}
+.snapshot-tile img{ width:100%; height:auto; display:block; transition: transform .6s var(--ease), filter .6s var(--ease); filter: grayscale(.2); }
+.snapshot-tile:hover img{ transform: scale(1.06); filter: grayscale(0); }
+.snapshot-num{
+  position:absolute; top:10px; left:10px; font-family: var(--font-mono); font-size:10px; letter-spacing:.12em;
+  color: var(--ink); background: rgba(10,10,10,.55); padding: 4px 8px; opacity:0; transition: opacity .3s;
+}
+.snapshot-tile:hover .snapshot-num{ opacity:1; }
+.snapshot-tile::after{
+  content:''; position:absolute; inset:0; border: 1px solid var(--accent); opacity:0; transition: opacity .3s;
+}
+.snapshot-tile:hover::after{ opacity:.5; }
+
+@media (max-width: 1100px){ .snapshot-grid{ column-count: 3; } }
+@media (max-width: 700px){ .snapshot-grid{ column-count: 2; } }
+
+/* ==========================================================================
+   PROJECT CASE STUDY PANEL
+   ========================================================================== */
+.case{
+  position: fixed; inset:0; z-index: 6500; background: var(--bg);
+  opacity:0; visibility:hidden; transform: translateY(2%);
+  transition: opacity .5s var(--ease), visibility .5s, transform .5s var(--ease);
+  overflow:hidden;
+}
+.case.is-open{ opacity:1; visibility:visible; transform:none; }
+.case-scroll{ height:100%; overflow-y:auto; padding: 100px clamp(20px,6vw,80px) 140px; max-width:1300px; margin:0 auto; }
+.case-close{
+  position: fixed; top: 24px; right: clamp(20px,4vw,48px); z-index: 10;
+  background:none; border:1px solid var(--line); color: var(--ink-dim);
+  font-family: var(--font-mono); font-size:11px; letter-spacing:.15em; padding: 10px 16px; cursor:pointer;
+}
+.case-close:hover{ color: var(--accent); border-color: var(--accent); }
+.case-eyebrow{ font-family: var(--font-mono); font-size:11px; letter-spacing:.2em; color: var(--accent); margin: 0 0 14px; }
+.case-title{ font-family: var(--font-display); font-weight:700; font-size: clamp(34px,6vw,72px); margin:0 0 30px; line-height:1.02; }
+.case-meta{
+  display:flex; flex-wrap:wrap; gap: 40px; border-top:1px solid var(--line); border-bottom:1px solid var(--line);
+  padding: 20px 0; margin-bottom: 34px;
+}
+.case-meta > div{ min-width: 110px; }
+.case-meta dt{ font-family: var(--font-mono); font-size:10px; letter-spacing:.15em; color: var(--ink-faint); margin:0 0 6px; }
+.case-meta dd{ font-family: var(--font-mono); font-size:13px; color: var(--ink); margin:0; }
+.case-meta-link{ display:none; }
+.case-meta-link.is-shown{ display:block; }
+.case-meta-link a{ color: var(--accent); border-bottom:1px solid var(--accent-dim); }
+.case-desc{ max-width: 62ch; color: var(--ink-dim); font-size: 16px; margin: 0 0 12px; }
+.case-notes{ max-width: 62ch; color: var(--ink-faint); font-size: 13px; font-style: italic; margin: 0 0 12px; }
+.case-notes:empty, .case-collab:empty{ display:none; }
+.case-collab{ font-family: var(--font-mono); font-size:12px; color: var(--ink-faint); margin: 0 0 40px; }
+
+.case-gallery{ display:grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-top: 20px; }
+.case-gallery img{ width:100%; height:100%; object-fit:cover; display:block; cursor:pointer; transition: filter .4s var(--ease); filter: grayscale(.1); }
+.case-gallery img:hover{ filter: grayscale(0); }
+.case-gallery figure{ margin:0; overflow:hidden; border:1px solid var(--line); background: var(--bg-2); }
+/* editorial rhythm: repeats every 5 images */
+.case-gallery figure:nth-child(5n+1){ grid-column: span 4; aspect-ratio: 16/8; }
+.case-gallery figure:nth-child(5n+2){ grid-column: span 2; aspect-ratio: 4/3; }
+.case-gallery figure:nth-child(5n+3){ grid-column: span 2; aspect-ratio: 4/3; }
+.case-gallery figure:nth-child(5n+4){ grid-column: span 4; aspect-ratio: 21/9; }
+.case-gallery figure:nth-child(5n+5){ grid-column: span 2 / span 2; grid-column-start: 2; aspect-ratio: 1/1; }
+
+.case-foot{
+  display:flex; align-items:center; justify-content:space-between;
+  margin-top: 60px; padding-top: 24px; border-top:1px solid var(--line);
+}
+.case-pager{
+  background:none; border:1px solid var(--line); color: var(--ink-dim);
+  font-family: var(--font-mono); font-size:11px; letter-spacing:.15em; padding: 12px 18px; cursor:pointer;
+  transition: border-color .2s, color .2s;
+}
+.case-pager:hover{ border-color: var(--accent); color: var(--accent); }
+.case-count{ font-family: var(--font-mono); font-size:11px; letter-spacing:.2em; color: var(--ink-faint); }
+
+@media (max-width: 700px){
+  .case-gallery{ grid-template-columns: repeat(2,1fr); }
+  .case-gallery figure:nth-child(5n+1),
+  .case-gallery figure:nth-child(5n+4){ grid-column: span 2; aspect-ratio: 4/3; }
+  .case-gallery figure:nth-child(5n+2),
+  .case-gallery figure:nth-child(5n+3),
+  .case-gallery figure:nth-child(5n+5){ grid-column: span 1; grid-column-start: auto; aspect-ratio: 1/1; }
 }
 
 /* ==========================================================================
