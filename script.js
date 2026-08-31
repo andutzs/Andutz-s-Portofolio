@@ -1,614 +1,424 @@
-/* ==========================================================================
-   ANDUTZS — INTERACTIVE ARCHIVE SCRIPT
-   Plain JS, no dependencies. Organized in labeled sections.
-   ========================================================================== */
+(() => {
+  'use strict';
 
-(function () {
-  "use strict";
+  const isTouch = window.matchMedia('(pointer: coarse)').matches;
+  const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  var reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  var isTouch = window.matchMedia("(hover: none), (pointer: coarse)").matches;
-  var root = document.documentElement;
-  root.classList.add("js-ready");
-  if (reducedMotion) root.classList.add("reduced-motion");
-  if (isTouch) root.classList.add("has-touch");
-
-  /* ======================================================================
-     DATA — PROJECTS
-     ----------------------------------------------------------------------
-     HOW TO ADD A PROJECT: copy an object, change "id"/"index" to the next
-     number, edit the text fields, point the image paths at files you add
-     to /images. The site rebuilds the list and project pages automatically.
-
-     HOW TO ADD MORE IMAGES TO A PROJECT: add more strings to "details".
-     ====================================================================== */
-  var PROJECTS = [
-    {
-      id: "01", index: "01", indexLabel: "FACILITY",
-      name: "PROJECT NAME", category: "ENVIRONMENT / ARCHITECTURE",
-      role: "BUILDER", tools: "ROBLOX STUDIO", type: "FACILITY", status: "IN PROGRESS",
-      summary: "Add a short description of this project here.",
-      description: "Add a longer overview of this project here — what the space is, what problem it solves, what you were going for.",
-      images: {
-        main: "images/project-01-main.jpg",
-        details: ["images/project-01-detail-01.jpg", "images/project-01-detail-02.jpg", "images/project-01-detail-03.jpg"],
-        process: "images/project-01-process.jpg",
-        final: "images/project-01-final.jpg"
-      }
+  /* ============================================================
+     PROJECT DATA
+     ============================================================ */
+  const PROJECTS = {
+    structure: {
+      title: 'Load-Bearing Study',
+      code: '01',
+      images: [
+        { src: 'images/project-01-main.jpg', markers: [
+          { x: 30, y: 45, label: 'STRUCTURE' },
+          { x: 68, y: 30, label: 'LIGHTING' } ] },
+        { src: 'images/project-01-02.jpg', markers: [
+          { x: 50, y: 60, label: 'DETAIL' } ] },
+        { src: 'images/project-01-03.jpg', markers: [
+          { x: 40, y: 40, label: 'COMPOSITION' } ] }
+      ],
+      preview: 'A residential shell testing a repeated column rhythm.'
     },
-    {
-      id: "02", index: "02", indexLabel: "INTERIOR",
-      name: "PROJECT NAME", category: "INTERIOR / DETAILING",
-      role: "BUILDER", tools: "ROBLOX STUDIO", type: "INTERIOR", status: "COMPLETED",
-      summary: "Add a short description of this project here.",
-      description: "Add a longer overview of this project here — what the space is, what problem it solves, what you were going for.",
-      images: {
-        main: "images/project-02-main.jpg",
-        details: ["images/project-02-detail-01.jpg", "images/project-02-detail-02.jpg", "images/project-02-detail-03.jpg"],
-        process: "images/project-02-process.jpg",
-        final: "images/project-02-final.jpg"
-      }
+    interior: {
+      title: 'Occupied Rooms',
+      code: '02',
+      images: [
+        { src: 'images/project-02-main.jpg', markers: [{ x: 55, y: 50, label: 'LIGHTING' }] },
+        { src: 'images/project-02-02.jpg', markers: [{ x: 35, y: 35, label: 'DETAIL' }] }
+      ],
+      preview: 'Interior lighting studies — when a set becomes a room.'
     },
-    {
-      id: "03", index: "03", indexLabel: "ENVIRONMENT",
-      name: "PROJECT NAME", category: "ENVIRONMENT / WORLD BUILDING",
-      role: "BUILDER", tools: "ROBLOX STUDIO", type: "ENVIRONMENT", status: "IN PROGRESS",
-      summary: "Add a short description of this project here.",
-      description: "Add a longer overview of this project here — what the space is, what problem it solves, what you were going for.",
-      images: {
-        main: "images/project-03-main.jpg",
-        details: ["images/project-03-detail-01.jpg", "images/project-03-detail-02.jpg", "images/project-03-detail-03.jpg"],
-        process: "images/project-03-process.jpg",
-        final: "images/project-03-final.jpg"
-      }
+    facility: {
+      title: 'Working Ground',
+      code: '03',
+      images: [
+        { src: 'images/project-03-main.jpg', markers: [{ x: 60, y: 55, label: 'STRUCTURE' }] },
+        { src: 'images/project-03-02.jpg', markers: [{ x: 45, y: 40, label: 'COMPOSITION' }] }
+      ],
+      preview: 'An industrial block carried by circulation and signage.'
     },
-    {
-      id: "04", index: "04", indexLabel: "LANDSCAPE",
-      name: "PROJECT NAME", category: "LANDSCAPE / ATMOSPHERE",
-      role: "BUILDER", tools: "ROBLOX STUDIO", type: "LANDSCAPE", status: "IN PROGRESS",
-      summary: "Add a short description of this project here.",
-      description: "Add a longer overview of this project here — what the space is, what problem it solves, what you were going for.",
-      images: {
-        main: "images/project-04-main.jpg",
-        details: ["images/project-04-detail-01.jpg", "images/project-04-detail-02.jpg", "images/project-04-detail-03.jpg"],
-        process: "images/project-04-process.jpg",
-        final: "images/project-04-final.jpg"
-      }
+    environment: {
+      title: 'Terrain Pass',
+      code: '04',
+      images: [
+        { src: 'images/project-04-main.jpg', markers: [{ x: 50, y: 65, label: 'LIGHTING' }] },
+        { src: 'images/project-04-02.jpg', markers: [{ x: 30, y: 30, label: 'DETAIL' }] }
+      ],
+      preview: 'Landscape work built around a single weather condition.'
+    },
+    detail: {
+      title: 'Close Reading',
+      code: '05',
+      images: [
+        { src: 'images/project-05-main.jpg', markers: [{ x: 50, y: 50, label: 'DETAIL' }] }
+      ],
+      preview: 'Trim, hardware, wear — a study in believable surfaces.'
     }
-  ];
+  };
 
-  // decorative annotation labels cycled across a project's images — not claims, just captions
-  var PV_TAGS = ["DETAIL STUDY", "STRUCTURE", "LIGHTING", "COMPOSITION"];
+  /* ============================================================
+     INTRO SEQUENCE
+     ============================================================ */
+  const intro = document.getElementById('intro');
+  const introBar = document.getElementById('introBar');
+  const introSkip = document.getElementById('introSkip');
+  const INTRO_MS = prefersReduced ? 400 : 3200;
 
-  /* ======================================================================
-     DATA — TECHNICAL INDEX (capabilities)
-     EDIT: add/remove disciplines here. "img" is optional — point it at a
-     file in /images to show a diagram/photo when this item is hovered.
-     ====================================================================== */
-  var CAPABILITIES = [
-    { name: "ENVIRONMENT", img: "images/index-environment.jpg" },
-    { name: "ARCHITECTURE", img: "images/index-architecture.jpg" },
-    { name: "FACILITY DESIGN", img: "images/index-facility.jpg" },
-    { name: "INTERIOR DESIGN", img: "images/index-interior.jpg" },
-    { name: "LANDSCAPE", img: "images/index-landscape.jpg" },
-    { name: "DETAILING", img: "images/index-detailing.jpg" },
-    { name: "LIGHTING", img: "images/index-lighting.jpg" },
-    { name: "COMPOSITION", img: "images/index-composition.jpg" }
-  ];
-
-  /* ======================================================================
-     DATA — CONSTRUCTION (process)
-     ====================================================================== */
-  var STEPS = [
-    { name: "REFERENCE", text: "Study architecture, references, proportions and atmosphere before placing anything." },
-    { name: "BLOCKOUT", text: "Establish scale, proportions and composition with rough geometry." },
-    { name: "STRUCTURE", text: "Build the main architecture and the environment's supporting geometry." },
-    { name: "DETAIL", text: "Add materials, props, small structures and believable imperfections." },
-    { name: "ATMOSPHERE", text: "Lighting, composition and environmental storytelling tie the space together." },
-    { name: "POLISH", text: "Final visual cleanup, optimization and presentation." }
-  ];
-
-  /* ======================================================================
-     DATA — FIELD STUDIES (horizontal moment)
-     EDIT: point these at reference / mood images.
-     ====================================================================== */
-  var STUDIES = [
-    { img: "images/study-01.jpg", cap: "STUDY / MATERIAL" },
-    { img: "images/study-02.jpg", cap: "STUDY / LIGHT" },
-    { img: "images/study-03.jpg", cap: "STUDY / SCALE" },
-    { img: "images/study-04.jpg", cap: "STUDY / STRUCTURE" },
-    { img: "images/study-05.jpg", cap: "STUDY / ATMOSPHERE" }
-  ];
-
-  /* ======================================================================
-     HELPERS
-     ====================================================================== */
-  function el(tag, className, html) {
-    var e = document.createElement(tag);
-    if (className) e.className = className;
-    if (html !== undefined) e.innerHTML = html;
-    return e;
-  }
-  function lerp(a, b, n) { return a + (b - a) * n; }
-
-  function buildMedia(src, alt, fallbackLabel) {
-    var wrap = el("div", "media");
-    wrap.setAttribute("data-fallback", fallbackLabel);
-    var img = el("img");
-    img.src = src; img.alt = alt; img.loading = "lazy"; img.decoding = "async";
-    img.addEventListener("error", function () { wrap.classList.add("media--missing"); });
-    wrap.appendChild(img);
-    return wrap;
+  function endIntro(){
+    intro.classList.add('is-hidden');
+    document.body.style.overflow = '';
+    setTimeout(() => { intro.style.display = 'none'; }, 950);
   }
 
-  /* ======================================================================
-     CINEMATIC INTRO
-     ====================================================================== */
-  var intro = document.getElementById("intro");
-  var introSkip = document.getElementById("introSkip");
-  var introTimers = [];
-  var line1 = intro.querySelector('[data-stage="1"]');
-  var line2 = intro.querySelector('[data-stage="2"]');
-  var quote = intro.querySelector('[data-stage="3"]');
+  document.body.style.overflow = 'hidden';
+  introBar.style.transitionDuration = INTRO_MS + 'ms';
+  requestAnimationFrame(() => { introBar.style.width = '100%'; });
+  const introTimer = setTimeout(endIntro, INTRO_MS);
+  introSkip.addEventListener('click', () => { clearTimeout(introTimer); endIntro(); });
 
-  function endIntro() {
-    introTimers.forEach(clearTimeout);
-    intro.classList.add("is-hidden");
-    document.body.style.overflow = "";
-    setTimeout(function () { intro.setAttribute("aria-hidden", "true"); intro.style.display = "none"; }, 1500);
-  }
-
-  function runIntro() {
-    document.body.style.overflow = "hidden";
-    if (reducedMotion) {
-      line1.classList.add("is-on"); line2.classList.add("is-on"); quote.classList.add("is-on");
-      intro.classList.add("is-grid");
-      introTimers.push(setTimeout(endIntro, 1600));
-      return;
-    }
-    introTimers.push(setTimeout(function () { line1.classList.add("is-on"); }, 200));
-    introTimers.push(setTimeout(function () { line1.classList.add("is-off"); line2.classList.add("is-on"); }, 1500));
-    introTimers.push(setTimeout(function () { line2.classList.add("is-off"); intro.classList.add("is-grid"); quote.classList.add("is-on"); }, 2600));
-    introTimers.push(setTimeout(endIntro, 6200));
-  }
-  introSkip.addEventListener("click", endIntro);
-  runIntro();
-
-  /* ======================================================================
-     NAV — scroll shading, mobile toggle, magnetic links
-     ====================================================================== */
-  var nav = document.getElementById("nav");
-  var navToggle = document.getElementById("navToggle");
-
-  window.addEventListener("scroll", function () {
-    nav.style.background = window.scrollY > 40 ? "rgba(5,5,5,0.92)" : "linear-gradient(to bottom, rgba(5,5,5,0.85) 0%, rgba(5,5,5,0) 100%)";
-  }, { passive: true });
-
-  navToggle.addEventListener("click", function () {
-    var open = nav.classList.toggle("is-open");
-    navToggle.setAttribute("aria-expanded", open ? "true" : "false");
-  });
-  document.querySelectorAll(".nav__index a").forEach(function (a) {
-    a.addEventListener("click", function () { nav.classList.remove("is-open"); navToggle.setAttribute("aria-expanded", "false"); });
-  });
-
-  if (!isTouch && !reducedMotion) {
-    document.querySelectorAll("[data-magnetic]").forEach(function (m) {
-      m.addEventListener("mousemove", function (e) {
-        var r = m.getBoundingClientRect();
-        var x = (e.clientX - r.left - r.width / 2) * 0.28;
-        var y = (e.clientY - r.top - r.height / 2) * 0.28;
-        m.style.transform = "translate(" + x + "px," + y + "px)";
-      });
-      m.addEventListener("mouseleave", function () { m.style.transform = ""; });
-    });
-  }
-
-  /* ======================================================================
-     SCROLL REVEAL
-     ====================================================================== */
-  if ("IntersectionObserver" in window && !reducedMotion) {
-    var revealIO = new IntersectionObserver(function (entries) {
-      entries.forEach(function (entry) {
-        if (entry.isIntersecting) { entry.target.classList.add("is-visible"); revealIO.unobserve(entry.target); }
-      });
-    }, { threshold: 0.15, rootMargin: "0px 0px -8% 0px" });
-    document.querySelectorAll(".reveal").forEach(function (elm) { revealIO.observe(elm); });
-  } else {
-    document.querySelectorAll(".reveal").forEach(function (elm) { elm.classList.add("is-visible"); });
-  }
-
-  /* ======================================================================
+  /* ============================================================
      CUSTOM CURSOR
-     ====================================================================== */
-  var cursor = document.querySelector(".cursor");
-  var cursorDot = document.querySelector(".cursor__dot");
-  var cursorRing = document.querySelector(".cursor__ring");
-  var cursorLabel = document.querySelector(".cursor__label");
-  var mouseX = window.innerWidth / 2, mouseY = window.innerHeight / 2, ringX = mouseX, ringY = mouseY;
-
-  if (!isTouch && !reducedMotion) {
-    window.addEventListener("mousemove", function (e) {
-      mouseX = e.clientX; mouseY = e.clientY;
-      cursor.classList.add("is-active");
-      cursorDot.style.transform = "translate(" + mouseX + "px," + mouseY + "px)";
-    });
-    (function cursorLoop() {
-      ringX = lerp(ringX, mouseX, 0.18);
-      ringY = lerp(ringY, mouseY, 0.18);
-      cursorRing.style.transform = "translate(" + ringX + "px," + ringY + "px)";
-      requestAnimationFrame(cursorLoop);
-    })();
-
-    document.querySelectorAll(".media").forEach(function (m) {
-      m.addEventListener("mouseenter", function () { cursor.classList.add("is-view"); cursorLabel.textContent = "VIEW"; });
-      m.addEventListener("mouseleave", function () { cursor.classList.remove("is-view"); });
-    });
-    document.addEventListener("mouseover", function (e) {
-      var row = e.target.closest(".project-row");
-      if (row) { cursor.classList.add("is-open"); cursorLabel.textContent = "OPEN"; }
-    });
-    document.addEventListener("mouseout", function (e) {
-      var row = e.target.closest(".project-row");
-      if (row) { cursor.classList.remove("is-open"); }
-    });
-  }
-
-  /* ======================================================================
-     HERO — mouse parallax layers + crosshair
-     ====================================================================== */
-  var hero = document.getElementById("hero");
-  var heroGrid = document.getElementById("heroGrid");
-  var heroWord = document.getElementById("heroWord");
-  var heroCrosshair = document.getElementById("heroCrosshair");
-  var heroAnnotations = document.querySelectorAll(".hero__annotation");
-
-  if (!isTouch && !reducedMotion) {
-    var hx = 0.5, hy = 0.5, cx = mouseX, cy = mouseY, gx = 0, gy = 0, wx = 0, wy = 0;
-    hero.addEventListener("mousemove", function (e) {
-      var r = hero.getBoundingClientRect();
-      hx = (e.clientX - r.left) / r.width;
-      hy = (e.clientY - r.top) / r.height;
-      cx = e.clientX - r.left; cy = e.clientY - r.top;
-    });
-    (function heroLoop() {
-      var dx = (hx - 0.5), dy = (hy - 0.5);
-      gx = lerp(gx, dx * -34, 0.06); gy = lerp(gy, dy * -34, 0.06);
-      wx = lerp(wx, dx * -14, 0.06); wy = lerp(wy, dy * -10, 0.06);
-      heroGrid.style.transform = "translate(" + gx + "px," + gy + "px)";
-      heroWord.style.transform = "translate(" + wx + "px," + wy + "px)";
-      heroCrosshair.style.transform = "translate(" + cx + "px," + cy + "px)";
-      heroAnnotations.forEach(function (a, i) {
-        var f = 10 + i * 4;
-        a.style.transform = "translate(" + (dx * f) + "px," + (dy * f) + "px)";
-      });
-      requestAnimationFrame(heroLoop);
-    })();
-  }
-
-  /* ======================================================================
-     HERO CLOCK
-     ====================================================================== */
-  var heroClock = document.getElementById("heroClock");
-  function tickClock() {
-    var now = new Date();
-    heroClock.textContent = String(now.getHours()).padStart(2, "0") + ":" + String(now.getMinutes()).padStart(2, "0");
-  }
-  tickClock(); setInterval(tickClock, 15000);
-
-  /* ======================================================================
-     SELECTED WORK — interactive list + floating preview
-     ====================================================================== */
-  var workList = document.getElementById("workList");
-  var workPreview = document.getElementById("workPreview");
-  var workPreviewMedia = document.getElementById("workPreviewMedia");
-  var previewBuilt = {};
-  var pvX = 0, pvY = 0, pvTX = 0, pvTY = 0;
-
-  PROJECTS.forEach(function (project) {
-    var row = el("div", "project-row");
-    row.setAttribute("data-id", project.id);
-    row.tabIndex = 0;
-    row.setAttribute("role", "button");
-    row.setAttribute("aria-label", "Open project " + project.name);
-
-    var top = el("div", "project-row__top");
-    top.appendChild(el("span", "project-row__index mono", project.index + " — " + project.indexLabel));
-    top.appendChild(el("span", "project-row__category", project.category));
-
-    var name = el("h2", "project-row__name", project.name);
-
-    var mobileMedia = el("div", "project-row__mobile-media");
-    mobileMedia.appendChild(buildMedia(project.images.main, project.name, "IMAGE / PROJECT " + project.id));
-
-    row.appendChild(top);
-    row.appendChild(name);
-    row.appendChild(mobileMedia);
-    workList.appendChild(row);
-
-    row.addEventListener("mouseenter", function () {
-      if (isTouch) return;
-      if (!previewBuilt[project.id]) {
-        workPreviewMedia.innerHTML = "";
-        workPreviewMedia.appendChild(buildMedia(project.images.main, project.name, "IMAGE / PROJECT " + project.id));
-        previewBuilt[project.id] = true;
-      } else {
-        workPreviewMedia.innerHTML = "";
-        workPreviewMedia.appendChild(buildMedia(project.images.main, project.name, "IMAGE / PROJECT " + project.id));
-      }
-      workPreview.classList.add("is-active");
-      row.classList.add("is-active");
-    });
-    row.addEventListener("mouseleave", function () { workPreview.classList.remove("is-active"); row.classList.remove("is-active"); });
-
-    row.addEventListener("click", function () { openProject(project, row); });
-    row.addEventListener("keydown", function (e) {
-      if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openProject(project, row); }
-    });
-  });
-
-  document.addEventListener("mousemove", function (e) { pvTX = e.clientX; pvTY = e.clientY; });
-  (function previewLoop() {
-    pvX = lerp(pvX, pvTX, 0.16); pvY = lerp(pvY, pvTY, 0.16);
-    workPreview.style.transform = "translate(" + (pvX + 28) + "px," + (pvY - 28) + "px)";
-    requestAnimationFrame(previewLoop);
-  })();
-
-  /* ======================================================================
-     PROJECT TRANSITION (FLIP) + PROJECT VIEW
-     ====================================================================== */
-  var transitionImage = document.getElementById("transitionImage");
-  var projectView = document.getElementById("projectView");
-  var projectContent = document.getElementById("projectContent");
-  var projectScroll = document.getElementById("projectScroll");
-  var projectClose = document.getElementById("projectClose");
-  var projectIndexLabel = document.getElementById("projectIndexLabel");
-  var lastFocused = null;
-  var currentProjectImages = [];
-
-  function openProject(project, originRow) {
-    lastFocused = originRow;
-
-    // FLIP: fly the floating preview image (or a synthesized rect) to fill the viewport
-    var originRect = (!isTouch && workPreview.classList.contains("is-active"))
-      ? workPreview.getBoundingClientRect()
-      : originRow.getBoundingClientRect();
-
-    transitionImage.innerHTML = "";
-    var img = document.createElement("img");
-    img.src = project.images.main;
-    img.alt = "";
-    transitionImage.appendChild(img);
-    transitionImage.style.top = originRect.top + "px";
-    transitionImage.style.left = originRect.left + "px";
-    transitionImage.style.width = originRect.width + "px";
-    transitionImage.style.height = originRect.height + "px";
-    transitionImage.classList.add("is-flying");
-    workPreview.classList.remove("is-active");
-
-    // force reflow, then animate to fullscreen
-    requestAnimationFrame(function () {
-      requestAnimationFrame(function () {
-        transitionImage.style.top = "0px";
-        transitionImage.style.left = "0px";
-        transitionImage.style.width = "100vw";
-        transitionImage.style.height = "100vh";
-      });
-    });
-
-    var delay = reducedMotion ? 0 : 720;
-    setTimeout(function () { renderProject(project); showProjectView(); }, delay);
-    setTimeout(function () { transitionImage.classList.remove("is-flying"); }, delay + 350);
-  }
-
-  function renderProject(project) {
-    projectContent.innerHTML = "";
-    projectIndexLabel.textContent = "PROJECT " + project.id + " / " + PROJECTS.length;
-    currentProjectImages = [project.images.main].concat(project.images.details, [project.images.process, project.images.final]);
-
-    projectContent.appendChild(el("p", "pv__eyebrow", "PROJECT " + project.id + " — " + project.category));
-    projectContent.appendChild(el("h1", "pv__title", project.name));
-
-    var specs = el("div", "pv__specs");
-    specs.innerHTML = "<div>ROLE<span>" + project.role + "</span></div><div>TOOLS<span>" + project.tools + "</span></div><div>TYPE<span>" + project.type + "</span></div><div>STATUS<span>" + project.status + "</span></div>";
-    projectContent.appendChild(specs);
-    projectContent.appendChild(el("p", "pv__desc", project.description));
-
-    // OVERVIEW
-    var overview = el("div", "pv__block");
-    overview.appendChild(el("p", "pv__block-label", "OVERVIEW"));
-    var mainWrap = el("div", "pv-media pv__media-main");
-    mainWrap.appendChild(buildMedia(project.images.main, project.name, "IMAGE / " + project.id + " — MAIN"));
-    mainWrap.appendChild(el("span", "pv-media__tag mono", PV_TAGS[3]));
-    attachLightbox(mainWrap, 0);
-    overview.appendChild(mainWrap);
-
-    var grid = el("div", "pv__media-grid");
-    project.images.details.forEach(function (src, i) {
-      var w = el("div", "pv-media");
-      w.appendChild(buildMedia(src, project.name + " detail " + (i + 1), "IMAGE / " + project.id + " — DETAIL " + (i + 1)));
-      w.appendChild(el("span", "pv-media__tag mono", PV_TAGS[i % PV_TAGS.length]));
-      attachLightbox(w, i + 1);
-      grid.appendChild(w);
-    });
-    overview.appendChild(grid);
-    projectContent.appendChild(overview);
-
-    // PROCESS
-    var process = el("div", "pv__block");
-    process.appendChild(el("p", "pv__block-label", "PROCESS"));
-    var procWrap = el("div", "pv-media pv__media-main");
-    procWrap.appendChild(buildMedia(project.images.process, project.name + " process", "IMAGE / " + project.id + " — PROCESS"));
-    procWrap.appendChild(el("span", "pv-media__tag mono", "STRUCTURE"));
-    attachLightbox(procWrap, 4);
-    process.appendChild(procWrap);
-    projectContent.appendChild(process);
-
-    // FINAL RESULT
-    var final = el("div", "pv__block");
-    final.appendChild(el("p", "pv__block-label", "FINAL RESULT"));
-    var finalWrap = el("div", "pv-media pv__media-main");
-    finalWrap.appendChild(buildMedia(project.images.final, project.name + " final", "IMAGE / " + project.id + " — FINAL"));
-    finalWrap.appendChild(el("span", "pv-media__tag mono", "COMPOSITION"));
-    attachLightbox(finalWrap, 5);
-    final.appendChild(finalWrap);
-    projectContent.appendChild(final);
-  }
-
-  function attachLightbox(wrap, imgIndex) {
-    wrap.addEventListener("click", function () { openLightbox(imgIndex); });
-  }
-
-  function showProjectView() {
-    projectView.classList.add("is-open");
-    projectView.setAttribute("aria-hidden", "false");
-    document.body.style.overflow = "hidden";
-    projectScroll.scrollTop = 0;
-    projectClose.focus();
-  }
-  function closeProject() {
-    projectView.classList.remove("is-open");
-    projectView.setAttribute("aria-hidden", "true");
-    document.body.style.overflow = "";
-    if (lastFocused) lastFocused.focus();
-  }
-  projectClose.addEventListener("click", closeProject);
-  document.addEventListener("keydown", function (e) {
-    if (e.key === "Escape" && projectView.classList.contains("is-open") && !lightbox.classList.contains("is-open")) closeProject();
-  });
-
-  /* ======================================================================
-     LIGHTBOX
-     ====================================================================== */
-  var lightbox = document.getElementById("lightbox");
-  var lightboxImage = document.getElementById("lightboxImage");
-  var lightboxCounter = document.getElementById("lightboxCounter");
-  var lightboxClose = document.getElementById("lightboxClose");
-  var lightboxPrev = document.getElementById("lightboxPrev");
-  var lightboxNext = document.getElementById("lightboxNext");
-  var lbIndex = 0;
-
-  function openLightbox(i) {
-    lbIndex = i;
-    updateLightbox();
-    lightbox.classList.add("is-open");
-    lightbox.setAttribute("aria-hidden", "false");
-  }
-  function updateLightbox() {
-    var total = currentProjectImages.length;
-    lbIndex = (lbIndex + total) % total;
-    lightboxImage.src = currentProjectImages[lbIndex];
-    lightboxCounter.textContent = String(lbIndex + 1).padStart(2, "0") + " / " + String(total).padStart(2, "0");
-  }
-  function closeLightbox() { lightbox.classList.remove("is-open"); lightbox.setAttribute("aria-hidden", "true"); }
-
-  lightboxClose.addEventListener("click", closeLightbox);
-  lightboxPrev.addEventListener("click", function () { lbIndex--; updateLightbox(); });
-  lightboxNext.addEventListener("click", function () { lbIndex++; updateLightbox(); });
-  lightbox.addEventListener("click", function (e) { if (e.target === lightbox) closeLightbox(); });
-  document.addEventListener("keydown", function (e) {
-    if (!lightbox.classList.contains("is-open")) return;
-    if (e.key === "Escape") closeLightbox();
-    if (e.key === "ArrowLeft") { lbIndex--; updateLightbox(); }
-    if (e.key === "ArrowRight") { lbIndex++; updateLightbox(); }
-  });
-
-  /* ======================================================================
-     FIELD STUDIES — horizontal scroll moment (pinned + translated)
-     ====================================================================== */
-  var studiesSection = document.getElementById("studies");
-  var studiesTrack = document.getElementById("studiesTrack");
-
-  STUDIES.forEach(function (s) {
-    var item = el("div", "studies__item");
-    item.appendChild(buildMedia(s.img, s.cap, "IMAGE / " + s.cap));
-    item.appendChild(el("p", "studies__cap", s.cap));
-    studiesTrack.appendChild(item);
-  });
+     ============================================================ */
+  const cursor = document.getElementById('cursor');
+  const cursorLabel = document.getElementById('cursorLabel');
 
   if (!isTouch) {
-    function updateStudies() {
-      var rect = studiesSection.getBoundingClientRect();
-      var total = studiesSection.offsetHeight - window.innerHeight;
-      if (total <= 0) return;
-      var progress = Math.min(Math.max(-rect.top / total, 0), 1);
-      var maxTranslate = Math.max(studiesTrack.scrollWidth - window.innerWidth + 112, 0);
-      studiesTrack.style.transform = "translateX(-" + (progress * maxTranslate) + "px)";
+    document.body.classList.add('has-cursor');
+    let mx = window.innerWidth / 2, my = window.innerHeight / 2;
+    let cx = mx, cy = my;
+
+    window.addEventListener('mousemove', (e) => { mx = e.clientX; my = e.clientY; });
+
+    function tickCursor(){
+      cx += (mx - cx) * 0.22;
+      cy += (my - cy) * 0.22;
+      cursor.style.transform = `translate3d(${cx}px, ${cy}px, 0)`;
+      requestAnimationFrame(tickCursor);
     }
-    window.addEventListener("scroll", function () { requestAnimationFrame(updateStudies); }, { passive: true });
-    window.addEventListener("resize", updateStudies);
-    updateStudies();
+    tickCursor();
+
+    function setCursorState(label){
+      if (label) {
+        cursor.classList.add('is-active');
+        cursorLabel.textContent = label;
+      } else {
+        cursor.classList.remove('is-active');
+        cursorLabel.textContent = '';
+      }
+    }
+
+    document.addEventListener('mouseover', (e) => {
+      const t = e.target.closest('[data-cursor]');
+      if (t) { setCursorState(t.getAttribute('data-cursor')); return; }
+      if (e.target.closest('.bp-node')) { setCursorState('EXPLORE'); return; }
+      if (e.target.closest('.project-view-btn, .project-media')) { setCursorState('VIEW'); return; }
+      if (e.target.closest('a, button')) { setCursorState('OPEN'); return; }
+      setCursorState(null);
+    });
   }
 
-  /* ======================================================================
-     TECHNICAL INDEX — interactive capabilities
-     ====================================================================== */
-  var indexList = document.getElementById("indexList");
-  var indexPreviewMedia = document.getElementById("indexPreviewMedia");
+  /* ============================================================
+     NAV
+     ============================================================ */
+  const navToggle = document.getElementById('navToggle');
+  const navIndex = document.getElementById('navIndex');
+  navToggle.addEventListener('click', () => {
+    const open = navIndex.classList.toggle('is-open');
+    navToggle.setAttribute('aria-expanded', String(open));
+  });
+  navIndex.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+    navIndex.classList.remove('is-open');
+    navToggle.setAttribute('aria-expanded', 'false');
+  }));
 
-  CAPABILITIES.forEach(function (cap, i) {
-    var li = el("li");
-    var btn = el("button", "index-item", '<span class="index-item__num mono">' + String(i + 1).padStart(2, "0") + "</span>" + cap.name);
-    btn.type = "button";
-    li.appendChild(btn);
-    indexList.appendChild(li);
-
-    function activate() {
-      indexList.querySelectorAll(".index-item").forEach(function (b) { b.classList.remove("is-active"); });
-      btn.classList.add("is-active");
-      indexPreviewMedia.innerHTML = "";
-      indexPreviewMedia.replaceWith((function () {
-        var m = buildMedia(cap.img, cap.name, "DIAGRAM / " + cap.name);
-        m.id = "indexPreviewMedia";
-        indexPreviewMedia = m;
-        return m;
-      })());
+  // easter egg: click the ANDUTZS nav mark 3 times
+  let markClicks = 0, markTimer = null;
+  document.querySelector('.nav-mark').addEventListener('click', (e) => {
+    e.preventDefault();
+    markClicks++;
+    clearTimeout(markTimer);
+    markTimer = setTimeout(() => { markClicks = 0; }, 1200);
+    if (markClicks >= 3) {
+      markClicks = 0;
+      showUnlock('SIGNAL RECEIVED // THANKS FOR LOOKING CLOSELY');
     }
-    btn.addEventListener("mouseenter", activate);
-    btn.addEventListener("focus", activate);
-    btn.addEventListener("click", activate);
-    if (i === 0) activate();
   });
 
-  /* ======================================================================
-     CONSTRUCTION — process built on scroll
-     ====================================================================== */
-  var constructionList = document.getElementById("constructionList");
-  STEPS.forEach(function (step, i) {
-    var li = el("li", "construction__step");
-    li.appendChild(el("h3", "", String(i + 1).padStart(2, "0") + " — " + step.name));
-    li.appendChild(el("p", "", step.text));
-    constructionList.appendChild(li);
+  /* ============================================================
+     HERO PARALLAX + BLUEPRINT NODES
+     ============================================================ */
+  const heroStage = document.getElementById('heroStage');
+  const bpFar = document.querySelector('.bp-far');
+  const bpMid = document.querySelector('.bp-mid');
+  const bpFore = document.querySelector('.bp-fore');
+  const preview = document.getElementById('heroPreview');
+  const previewImg = document.getElementById('heroPreviewImg');
+  const previewText = document.getElementById('heroPreviewText');
+
+  if (!isTouch && !prefersReduced) {
+    let px = 0, py = 0, tpx = 0, tpy = 0;
+    heroStage.addEventListener('mousemove', (e) => {
+      const r = heroStage.getBoundingClientRect();
+      tpx = ((e.clientX - r.left) / r.width - 0.5) * 2;
+      tpy = ((e.clientY - r.top) / r.height - 0.5) * 2;
+    });
+    function tickParallax(){
+      px += (tpx - px) * 0.06;
+      py += (tpy - py) * 0.06;
+      if (bpFar)  bpFar.style.transform  = `translate3d(${px * 6}px, ${py * 6}px, 0)`;
+      if (bpMid)  bpMid.style.transform  = `translate3d(${px * 14}px, ${py * 14}px, 0)`;
+      if (bpFore) bpFore.style.transform = `translate3d(${px * -10}px, ${py * -10}px, 0)`;
+      requestAnimationFrame(tickParallax);
+    }
+    tickParallax();
+  }
+
+  document.querySelectorAll('.bp-node').forEach(node => {
+    const id = node.getAttribute('data-node');
+    const data = PROJECTS[id];
+    if (!data) return;
+
+    function showPreview(e){
+      preview.classList.add('is-visible');
+      previewImg.style.backgroundImage = `url(${data.images[0].src})`;
+      previewText.textContent = `${data.code} / ${data.title.toUpperCase()}`;
+      movePreview(e);
+    }
+    function movePreview(e){
+      const evt = e.touches ? e.touches[0] : e;
+      const x = Math.min(window.innerWidth - 240, evt.clientX + 24);
+      const y = Math.min(window.innerHeight - 180, evt.clientY + 24);
+      preview.style.left = x + 'px';
+      preview.style.top = y + 'px';
+    }
+    function hidePreview(){ preview.classList.remove('is-visible'); }
+
+    node.addEventListener('mouseenter', showPreview);
+    node.addEventListener('mousemove', movePreview);
+    node.addEventListener('mouseleave', hidePreview);
+    node.addEventListener('focus', showPreview);
+    node.addEventListener('blur', hidePreview);
+
+    node.addEventListener('click', () => openProjectFromNode(id, node));
+    node.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openProjectFromNode(id, node); }
+    });
   });
 
-  if ("IntersectionObserver" in window) {
-    var stepIO = new IntersectionObserver(function (entries) {
-      entries.forEach(function (entry) {
-        if (entry.isIntersecting) { entry.target.classList.add("is-built"); stepIO.unobserve(entry.target); }
+  /* ============================================================
+     DOOR TRANSITION — blueprint node -> project section
+     ============================================================ */
+  const door = document.getElementById('door');
+  const doorPanel = document.getElementById('doorPanel');
+
+  function openProjectFromNode(id, nodeEl){
+    const data = PROJECTS[id];
+    const target = document.getElementById('project-' + id);
+    if (!data || !target) return;
+
+    // find the node's screen position from its circle
+    const circle = nodeEl.querySelector('.node-halo');
+    const svg = document.getElementById('blueprint');
+    const pt = svg.createSVGPoint();
+    const bbox = circle.getBBox();
+    pt.x = bbox.x + bbox.width / 2;
+    pt.y = bbox.y + bbox.height / 2;
+    const screenPt = pt.matrixTransform(svg.getScreenCTM());
+
+    doorPanel.style.backgroundImage = `url(${data.images[0].src})`;
+    doorPanel.style.left = screenPt.x + 'px';
+    doorPanel.style.top = screenPt.y + 'px';
+    doorPanel.style.width = '10px';
+    doorPanel.style.height = '10px';
+    doorPanel.style.transform = 'translate(-50%,-50%) scale(1)';
+    doorPanel.style.transition = 'none';
+    door.classList.add('is-animating');
+
+    requestAnimationFrame(() => {
+      requestAnimationFrame(() => {
+        doorPanel.style.transition = `width .7s var(--ease), height .7s var(--ease), left .7s var(--ease), top .7s var(--ease), opacity .7s var(--ease)`;
+        doorPanel.style.left = '50%';
+        doorPanel.style.top = '50%';
+        doorPanel.style.width = '100vw';
+        doorPanel.style.height = '100vh';
       });
-    }, { threshold: 0.5 });
-    document.querySelectorAll(".construction__step").forEach(function (s) { stepIO.observe(s); });
-  } else {
-    document.querySelectorAll(".construction__step").forEach(function (s) { s.classList.add("is-built"); });
+    });
+
+    setTimeout(() => {
+      target.scrollIntoView({ behavior: 'auto', block: 'center' });
+      target.classList.add('is-entered');
+    }, 680);
+
+    setTimeout(() => {
+      doorPanel.style.transition = 'opacity .5s var(--ease)';
+      doorPanel.style.opacity = '0';
+    }, 760);
+
+    setTimeout(() => {
+      door.classList.remove('is-animating');
+      doorPanel.style.opacity = '';
+      doorPanel.style.width = '10px';
+      doorPanel.style.height = '10px';
+    }, 1300);
   }
 
-  /* ======================================================================
-     ACCESS — staged final reveal
-     ====================================================================== */
-  var access = document.getElementById("access");
-  if ("IntersectionObserver" in window) {
-    var accessIO = new IntersectionObserver(function (entries) {
-      entries.forEach(function (entry) {
-        if (entry.isIntersecting) {
-          access.classList.add("is-active");
-          setTimeout(function () { access.classList.add("is-revealed"); }, reducedMotion ? 200 : 1500);
-          accessIO.unobserve(entry.target);
-        }
-      });
-    }, { threshold: 0.6 });
-    accessIO.observe(access);
-  } else {
-    access.classList.add("is-active", "is-revealed");
+  /* ============================================================
+     PUZZLE MARKERS
+     ============================================================ */
+  const found = new Set();
+  const unlockToast = document.getElementById('unlockToast');
+  let toastTimer = null;
+
+  function showUnlock(msg){
+    unlockToast.textContent = msg;
+    unlockToast.classList.add('is-shown');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => unlockToast.classList.remove('is-shown'), 4200);
   }
+
+  document.querySelectorAll('.marker').forEach(m => {
+    function trigger(){
+      const id = m.getAttribute('data-marker');
+      if (found.has(id)) return;
+      found.add(id);
+      m.classList.add('is-found');
+      if (found.size < 3) {
+        showUnlock(`ARCHIVE MARKER ${found.size} / 3 FOUND`);
+      } else {
+        showUnlock('ARCHIVE NODE // UNLOCKED');
+        revealSecret();
+      }
+    }
+    m.addEventListener('click', trigger);
+    m.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); trigger(); } });
+  });
+
+  function revealSecret(){
+    if (document.getElementById('secretNote')) return;
+    const note = document.createElement('div');
+    note.id = 'secretNote';
+    note.className = 'access-links';
+    note.style.marginTop = '18px';
+    note.innerHTML = '<span style="font-family:var(--font-mono);font-size:11px;letter-spacing:.15em;color:var(--accent);">ARCHIVE NOTE — you looked closer than most people do. that\'s most of the job.</span>';
+    document.querySelector('.access').appendChild(note);
+  }
+
+  /* ============================================================
+     CONSTRUCTION SEQUENCE (scroll-driven)
+     ============================================================ */
+  const constructionSection = document.querySelector('.construction');
+  const stages = ['reference','blockout','structure','detail','atmosphere','polish'];
+  const caption = document.getElementById('constructionCaption');
+
+  function updateConstruction(){
+    const rect = constructionSection.getBoundingClientRect();
+    const total = rect.height - window.innerHeight;
+    if (total <= 0) return;
+    const progress = Math.min(1, Math.max(0, -rect.top / total));
+    const stageIndex = Math.min(stages.length - 1, Math.floor(progress * stages.length));
+    stages.forEach((name, i) => {
+      const el = document.getElementById('stage-' + name);
+      if (!el) return;
+      el.classList.toggle('is-on', i <= stageIndex);
+    });
+    caption.textContent = stages[stageIndex].toUpperCase();
+  }
+  window.addEventListener('scroll', () => requestAnimationFrame(updateConstruction), { passive: true });
+  updateConstruction();
+
+  /* ============================================================
+     REVEAL ON SCROLL (light touch — headings/copy blocks only)
+     ============================================================ */
+  const revealTargets = document.querySelectorAll('.section-title, .doc-text, .doc-facts, .capability-index, .access-title');
+  revealTargets.forEach(el => el.classList.add('reveal'));
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) { entry.target.classList.add('is-in'); io.unobserve(entry.target); }
+    });
+  }, { threshold: 0.2 });
+  revealTargets.forEach(el => io.observe(el));
+
+  /* ============================================================
+     IMAGE VIEWER
+     ============================================================ */
+  const viewer = document.getElementById('viewer');
+  const viewerImg = document.getElementById('viewerImg');
+  const viewerCount = document.getElementById('viewerCount');
+  const viewerMarkers = document.getElementById('viewerMarkers');
+  const viewerClose = document.getElementById('viewerClose');
+  const viewerPrev = document.getElementById('viewerPrev');
+  const viewerNext = document.getElementById('viewerNext');
+
+  let currentProject = null, currentIndex = 0;
+
+  function openViewer(projectId, index = 0){
+    currentProject = projectId;
+    currentIndex = index;
+    viewer.classList.add('is-open');
+    viewer.setAttribute('aria-hidden', 'false');
+    document.body.style.overflow = 'hidden';
+    renderViewer();
+  }
+
+  function closeViewer(){
+    viewer.classList.remove('is-open');
+    viewer.setAttribute('aria-hidden', 'true');
+    document.body.style.overflow = '';
+  }
+
+  function renderViewer(){
+    const data = PROJECTS[currentProject];
+    if (!data) return;
+    const item = data.images[currentIndex];
+    viewerImg.classList.remove('is-shown');
+    const swap = () => {
+      viewerImg.src = item.src;
+      viewerImg.alt = `${data.title} — image ${currentIndex + 1}`;
+      viewerCount.textContent = `${String(currentIndex + 1).padStart(2,'0')} / ${String(data.images.length).padStart(2,'0')}`;
+      viewerMarkers.innerHTML = '';
+      (item.markers || []).forEach(mk => {
+        const dot = document.createElement('div');
+        dot.className = 'viewer-marker';
+        dot.style.left = mk.x + '%';
+        dot.style.top = mk.y + '%';
+        dot.innerHTML = `<span class="vm-label">${mk.label}</span>`;
+        viewerMarkers.appendChild(dot);
+      });
+      requestAnimationFrame(() => viewerImg.classList.add('is-shown'));
+    };
+    setTimeout(swap, 120);
+  }
+
+  document.querySelectorAll('[data-open-viewer]').forEach(btn => {
+    btn.addEventListener('click', () => openViewer(btn.getAttribute('data-project'), 0));
+  });
+  document.querySelectorAll('.project-img').forEach(img => {
+    img.addEventListener('click', () => {
+      const project = img.closest('.project').getAttribute('data-project');
+      openViewer(project, 0);
+    });
+  });
+
+  viewerClose.addEventListener('click', closeViewer);
+  viewer.addEventListener('click', (e) => { if (e.target === viewer) closeViewer(); });
+  viewerPrev.addEventListener('click', () => {
+    const data = PROJECTS[currentProject];
+    currentIndex = (currentIndex - 1 + data.images.length) % data.images.length;
+    renderViewer();
+  });
+  viewerNext.addEventListener('click', () => {
+    const data = PROJECTS[currentProject];
+    currentIndex = (currentIndex + 1) % data.images.length;
+    renderViewer();
+  });
+  document.addEventListener('keydown', (e) => {
+    if (!viewer.classList.contains('is-open')) return;
+    if (e.key === 'Escape') closeViewer();
+    if (e.key === 'ArrowLeft') viewerPrev.click();
+    if (e.key === 'ArrowRight') viewerNext.click();
+  });
 
 })();

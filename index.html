@@ -2,251 +2,310 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>ANDUTZS — Archive</title>
 <meta name="description" content="ANDUTZS — Roblox builder and environment artist. An interactive architectural archive.">
-
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,340;9..144,400;9..144,500&family=Inter:wght@400;500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-<!-- ============================================================ -->
-<!-- CUSTOM CURSOR -->
-<!-- ============================================================ -->
-<div class="cursor" aria-hidden="true">
-  <div class="cursor__ring"><span class="cursor__label"></span></div>
-  <div class="cursor__dot"></div>
+<!-- ================= CUSTOM CURSOR ================= -->
+<div class="cursor" id="cursor" aria-hidden="true">
+  <div class="cursor-dot"></div>
+  <div class="cursor-ring"></div>
+  <span class="cursor-label" id="cursorLabel"></span>
 </div>
 
-<!-- ============================================================ -->
-<!-- PERSISTENT WATERMARK -->
-<!-- ============================================================ -->
-<div class="watermark" aria-hidden="true">ARCHIVE / ANDUTZS</div>
+<!-- ================= INTRO SEQUENCE ================= -->
+<div class="intro" id="intro">
+  <div class="intro-grid" aria-hidden="true"></div>
+  <p class="intro-eyebrow">ARCHIVE // INITIALIZING</p>
+  <p class="intro-quote">"I stopped looking for meaning when I realized I was the one who had to create it."</p>
+  <div class="intro-progress"><div class="intro-progress-bar" id="introBar"></div></div>
+  <button class="intro-skip" id="introSkip">SKIP</button>
+</div>
 
-<!-- ============================================================ -->
-<!-- CINEMATIC INTRO -->
-<!-- ============================================================ -->
-<section class="intro" id="intro" aria-label="Loading archive">
-  <div class="intro__grid" aria-hidden="true"></div>
-  <div class="intro__grain" aria-hidden="true"></div>
-  <div class="intro__vignette" aria-hidden="true"></div>
-
-  <div class="intro__stage">
-    <p class="intro__line" data-stage="1">ARCHIVE // INITIALIZING</p>
-    <p class="intro__line" data-stage="2">ACCESSING VISUAL RECORDS</p>
-    <blockquote class="intro__quote" data-stage="3">
-      <p>“I stopped looking for meaning when I realized I was the one who had to create it.”</p>
-    </blockquote>
-  </div>
-
-  <button class="intro__skip" id="introSkip" type="button">SKIP</button>
-</section>
-
-<div class="site-grain" aria-hidden="true"></div>
-
-<!-- ============================================================ -->
-<!-- NAVIGATION -->
-<!-- ============================================================ -->
-<header class="nav" id="nav">
-  <a href="#top" class="nav__mark">ANDUTZS</a>
-
-  <nav class="nav__index" aria-label="Archive index">
-    <a href="#work" data-magnetic><span>001</span> SELECTED WORK</a>
-    <a href="#document" data-magnetic><span>002</span> ARCHIVE DOCUMENT</a>
-    <a href="#index" data-magnetic><span>003</span> TECHNICAL INDEX</a>
-    <a href="#construction" data-magnetic><span>004</span> CONSTRUCTION</a>
-    <a href="#access" data-magnetic><span>005</span> ACCESS</a>
-  </nav>
-
-  <button class="nav__toggle" id="navToggle" aria-label="Open archive index" aria-expanded="false">
+<!-- ================= NAV ================= -->
+<nav class="nav" id="nav">
+  <a href="#top" class="nav-mark">ANDUTZS</a>
+  <button class="nav-toggle" id="navToggle" aria-label="Open archive index" aria-expanded="false">
     <span></span><span></span>
   </button>
+  <div class="nav-index" id="navIndex">
+    <a href="#work"><span class="idx">01</span> WORK</a>
+    <a href="#archive"><span class="idx">02</span> ARCHIVE</a>
+    <a href="#build"><span class="idx">03</span> BUILD</a>
+    <a href="#access"><span class="idx">04</span> ACCESS</a>
+  </div>
+</nav>
+
+<!-- ================= HERO / BLUEPRINT ================= -->
+<header class="hero" id="top">
+  <div class="hero-stage" id="heroStage">
+
+    <svg class="blueprint" id="blueprint" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <defs>
+        <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+          <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#2a2822" stroke-width="1"/>
+        </pattern>
+      </defs>
+      <rect width="1600" height="1000" fill="url(#grid)" class="bp-layer bp-grid"/>
+
+      <g class="bp-layer bp-far" opacity="0.5">
+        <circle cx="180" cy="150" r="70" fill="none" stroke="#3a372e" stroke-width="1"/>
+        <line x1="0" y1="500" x2="1600" y2="500" stroke="#2f2c25" stroke-width="1" stroke-dasharray="2 10"/>
+        <text x="1420" y="70" class="bp-label">SEC. B / ELEVATION</text>
+      </g>
+
+      <g class="bp-layer bp-mid" id="bpLines">
+        <rect x="120" y="120" width="360" height="240" fill="none" stroke="#514c3f" stroke-width="1.2"/>
+        <rect x="900" y="560" width="320" height="220" fill="none" stroke="#514c3f" stroke-width="1.2"/>
+        <line x1="480" y1="240" x2="900" y2="560" stroke="#3f3b31" stroke-width="1" stroke-dasharray="4 6"/>
+        <line x1="120" y1="600" x2="120" y2="900" stroke="#3f3b31" stroke-width="1"/>
+        <path d="M1200 120 L1450 120 L1450 340 L1300 340" fill="none" stroke="#514c3f" stroke-width="1.2"/>
+        <text x="140" y="110" class="bp-label">A — ARCHIVE WING</text>
+        <text x="900" y="550" class="bp-label">B — DETAIL BAY</text>
+      </g>
+
+      <!-- interactive nodes -->
+      <g class="bp-node" data-node="structure" tabindex="0" role="button" aria-label="Open project: Structure">
+        <circle class="node-halo" cx="300" cy="240" r="46"/>
+        <circle class="node-dot" cx="300" cy="240" r="5"/>
+        <text x="316" y="236" class="node-code">01</text>
+        <text x="316" y="252" class="node-title">STRUCTURE</text>
+      </g>
+
+      <g class="bp-node" data-node="interior" tabindex="0" role="button" aria-label="Open project: Interior">
+        <circle class="node-halo" cx="1060" cy="670" r="46"/>
+        <circle class="node-dot" cx="1060" cy="670" r="5"/>
+        <text x="1076" y="666" class="node-code">02</text>
+        <text x="1076" y="682" class="node-title">INTERIOR</text>
+      </g>
+
+      <g class="bp-node" data-node="facility" tabindex="0" role="button" aria-label="Open project: Facility">
+        <circle class="node-halo" cx="1360" cy="230" r="46"/>
+        <circle class="node-dot" cx="1360" cy="230" r="5"/>
+        <text x="1376" y="226" class="node-code">03</text>
+        <text x="1376" y="242" class="node-title">FACILITY</text>
+      </g>
+
+      <g class="bp-node" data-node="environment" tabindex="0" role="button" aria-label="Open project: Environment">
+        <circle class="node-halo" cx="220" cy="820" r="46"/>
+        <circle class="node-dot" cx="220" cy="820" r="5"/>
+        <text x="236" y="816" class="node-code">04</text>
+        <text x="236" y="832" class="node-title">ENVIRONMENT</text>
+      </g>
+
+      <g class="bp-node" data-node="detail" tabindex="0" role="button" aria-label="Open project: Detail">
+        <circle class="node-halo" cx="760" cy="360" r="46"/>
+        <circle class="node-dot" cx="760" cy="360" r="5"/>
+        <text x="776" y="356" class="node-code">05</text>
+        <text x="776" y="372" class="node-title">DETAIL</text>
+      </g>
+
+      <!-- hidden puzzle markers -->
+      <g class="marker" data-marker="1" tabindex="0" role="button" aria-label="?">
+        <path d="M980 130 l8 -14 l8 14 z" />
+      </g>
+      <g class="marker" data-marker="2" tabindex="0" role="button" aria-label="?">
+        <rect x="70" y="470" width="12" height="12" transform="rotate(45 76 476)"/>
+      </g>
+      <g class="marker" data-marker="3" tabindex="0" role="button" aria-label="?">
+        <circle cx="1520" cy="900" r="7"/>
+      </g>
+    </svg>
+
+    <div class="hero-preview" id="heroPreview" aria-hidden="true">
+      <div class="hero-preview-img" id="heroPreviewImg"></div>
+      <p class="hero-preview-text" id="heroPreviewText"></p>
+    </div>
+
+    <div class="hero-type bp-layer bp-fore">
+      <h1 class="hero-title">ANDUTZS</h1>
+      <div class="hero-tags">
+        <span>BUILDER</span><span>ENVIRONMENT</span><span>ARCHITECTURE</span><span>ARCHIVE / 001</span>
+      </div>
+    </div>
+
+    <div class="hero-scroll">SCROLL TO EXPLORE</div>
+  </div>
 </header>
 
-<main id="top">
+<!-- ================= PUZZLE UNLOCK BANNER ================= -->
+<div class="unlock-toast" id="unlockToast">ARCHIVE NODE // UNLOCKED</div>
 
-<!-- ============================================================ -->
-<!-- HERO — interactive blueprint composition -->
-<!-- ============================================================ -->
-<section class="hero" id="hero">
-  <div class="hero__grid" id="heroGrid" aria-hidden="true"></div>
-  <div class="hero__crosshair" id="heroCrosshair" aria-hidden="true">
-    <span></span><span></span>
-  </div>
+<!-- ================= WORK ================= -->
+<main>
+<section class="section work" id="work">
+  <p class="section-eyebrow">01 SELECTED WORK</p>
+  <h2 class="section-title">FIELD STUDIES — REFERENCE FRAGMENTS</h2>
+  <p class="section-hint">Return to the blueprint above and select a node to open a project.</p>
 
-  <div class="hero__annotation hero__annotation--tl">
-    <span class="mono">ARCHIVE 001</span>
-    <span class="mono dim">BUILDER</span>
-  </div>
-  <div class="hero__annotation hero__annotation--tr">
-    <span class="mono">ENVIRONMENT DESIGN</span>
-  </div>
-  <div class="hero__annotation hero__annotation--bl">
-    <span class="mono">ROBLOX STUDIO</span>
-  </div>
-  <div class="hero__annotation hero__annotation--br">
-    <span class="mono" id="heroClock">--:--</span>
-  </div>
-
-  <h1 class="hero__word" id="heroWord" aria-label="ANDUTZS">
-    <span>ANDU</span><span>TZS</span>
-  </h1>
-  <p class="hero__role">ROBLOX BUILDER — ENVIRONMENT ARTIST</p>
-
-  <!-- hidden discoveries: small markers with notes revealed on hover -->
-  <button class="marker" style="top:22%; left:14%" data-note="MATERIAL — CONCRETE, STEEL, GLASS" type="button" aria-label="Reveal note">+</button>
-  <button class="marker" style="top:68%; left:80%" data-note="LIGHT SOURCE — DIRECTIONAL, WARM" type="button" aria-label="Reveal note">+</button>
-  <button class="marker" style="top:80%; left:22%" data-note="SCALE — HUMAN-REFERENCED" type="button" aria-label="Reveal note">+</button>
-
-  <div class="hero__scroll" aria-hidden="true">
-    <span>SCROLL TO EXPLORE</span>
-    <div class="hero__scroll-line"></div>
-  </div>
-</section>
-
-<!-- ============================================================ -->
-<!-- SELECTED WORK — interactive project selection -->
-<!-- ============================================================ -->
-<section class="work" id="work">
-  <div class="work__header reveal">
-    <span class="mono dim">001</span>
-    <span class="mono">SELECTED WORK</span>
-  </div>
-
-  <!-- floating preview, positioned by script.js on hover -->
-  <div class="work__preview" id="workPreview" aria-hidden="true">
-    <div class="work__preview-media" id="workPreviewMedia"></div>
-  </div>
-
-  <!-- EDIT: to add/remove projects, edit the PROJECTS array in script.js -->
-  <div class="work__list" id="workList"></div>
-</section>
-
-<!-- ============================================================ -->
-<!-- FIELD STUDIES — horizontal moment -->
-<!-- ============================================================ -->
-<section class="studies" id="studies" aria-label="Field studies">
-  <div class="studies__pin">
-    <div class="studies__label mono">FIELD STUDIES — REFERENCE FRAGMENTS</div>
-    <div class="studies__track" id="studiesTrack"></div>
-  </div>
-</section>
-
-<!-- ============================================================ -->
-<!-- ARCHIVE DOCUMENT — about, styled as a dossier entry -->
-<!-- ============================================================ -->
-<section class="document" id="document">
-  <div class="document__header reveal">
-    <span class="mono dim">002</span>
-    <span class="mono">ARCHIVE DOCUMENT</span>
-  </div>
-
-  <div class="document__card reveal">
-    <div class="document__meta">
-      <div><span class="mono dim">DESIGNATION</span><span class="mono">ANDUTZS</span></div>
-      <div><span class="mono dim">MEDIUM</span><span class="mono">ROBLOX STUDIO</span></div>
-      <div><span class="mono dim">STATUS</span><span class="mono">ACTIVE / BUILDING</span></div>
-    </div>
-
-    <!-- EDIT: replace with your own introduction -->
-    <p class="document__lead">Every build starts as a question of scale — how tall does a ceiling need to be before a room stops feeling like a set and starts feeling like a place someone actually lives in.</p>
-    <p>I spend most of my time inside Roblox Studio thinking like an architect rather than a scripter: proportion first, then structure, then the small imperfections that make a space believable — worn edges, uneven lighting, corners that were clearly built by someone with a reason for building them that way.</p>
-    <p>I'm still early in this, and I'd rather show a handful of spaces I actually care about than pad this page with things that didn't happen. What's here is what I've built.</p>
-
-    <div class="document__figure">
-      <div class="media" data-fallback="ARCHIVE PHOTO">
-        <img src="images/document.jpg" alt="Archive photo" loading="lazy">
+  <div class="project-list" id="projectList">
+    <!-- populated by script.js from PROJECTS data, but present as real markup for no-js fallback -->
+    <article class="project" data-project="structure" id="project-structure">
+      <div class="project-media">
+        <img src="images/project-01-main.jpg" alt="Structure — main image" loading="lazy" class="project-img" data-index="0">
       </div>
-    </div>
-  </div>
-</section>
-
-<!-- ============================================================ -->
-<!-- TECHNICAL INDEX — interactive capabilities -->
-<!-- ============================================================ -->
-<section class="index-section" id="index">
-  <div class="index-section__header reveal">
-    <span class="mono dim">003</span>
-    <span class="mono">TECHNICAL INDEX</span>
-  </div>
-
-  <div class="index-section__body reveal">
-    <ul class="index-list" id="indexList"><!-- populated by script.js --></ul>
-
-    <div class="index-preview" id="indexPreview">
-      <div class="media" data-fallback="TECHNICAL DIAGRAM" id="indexPreviewMedia">
-        <img src="" alt="" loading="lazy">
+      <div class="project-copy">
+        <p class="project-eyebrow">01 / STRUCTURE</p>
+        <h3>Load-Bearing Study</h3>
+        <p>A residential shell built to test how far a repeated column rhythm can carry a facade before it reads as decoration instead of structure.</p>
+        <button class="project-view-btn" data-open-viewer data-project="structure">VIEW IMAGES</button>
       </div>
+    </article>
+
+    <article class="project" data-project="interior" id="project-interior">
+      <div class="project-media">
+        <img src="images/project-02-main.jpg" alt="Interior — main image" loading="lazy" class="project-img" data-index="0">
+      </div>
+      <div class="project-copy">
+        <p class="project-eyebrow">02 / INTERIOR</p>
+        <h3>Occupied Rooms</h3>
+        <p>Interior lighting studies focused on the moment a space stops feeling like a set piece and starts feeling inhabited.</p>
+        <button class="project-view-btn" data-open-viewer data-project="interior">VIEW IMAGES</button>
+      </div>
+    </article>
+
+    <article class="project" data-project="facility" id="project-facility">
+      <div class="project-media">
+        <img src="images/project-03-main.jpg" alt="Facility — main image" loading="lazy" class="project-img" data-index="0">
+      </div>
+      <div class="project-copy">
+        <p class="project-eyebrow">03 / FACILITY</p>
+        <h3>Working Ground</h3>
+        <p>An industrial facility block — circulation and signage carrying most of the design weight instead of ornament.</p>
+        <button class="project-view-btn" data-open-viewer data-project="facility">VIEW IMAGES</button>
+      </div>
+    </article>
+
+    <article class="project" data-project="environment" id="project-environment">
+      <div class="project-media">
+        <img src="images/project-04-main.jpg" alt="Environment — main image" loading="lazy" class="project-img" data-index="0">
+      </div>
+      <div class="project-copy">
+        <p class="project-eyebrow">04 / ENVIRONMENT</p>
+        <h3>Terrain Pass</h3>
+        <p>Landscape and atmosphere work built around a single weather condition, to see how much mood a terrain can hold on its own.</p>
+        <button class="project-view-btn" data-open-viewer data-project="environment">VIEW IMAGES</button>
+      </div>
+    </article>
+
+    <article class="project" data-project="detail" id="project-detail">
+      <div class="project-media">
+        <img src="images/project-05-main.jpg" alt="Detail — main image" loading="lazy" class="project-img" data-index="0">
+      </div>
+      <div class="project-copy">
+        <p class="project-eyebrow">05 / DETAIL</p>
+        <h3>Close Reading</h3>
+        <p>Detail crops from earlier builds — trim, hardware, wear — collected as a study in what makes a surface believable up close.</p>
+        <button class="project-view-btn" data-open-viewer data-project="detail">VIEW IMAGES</button>
+      </div>
+    </article>
+  </div>
+</section>
+
+<!-- ================= CONSTRUCTION ================= -->
+<section class="section construction" id="build">
+  <p class="section-eyebrow">03 CONSTRUCTION</p>
+  <h2 class="section-title">HOW A SPACE GETS BUILT</h2>
+
+  <div class="construction-stage">
+    <svg class="construction-svg" id="constructionSvg" viewBox="0 0 800 500">
+      <g id="stage-reference" class="stage">
+        <rect x="80" y="380" width="640" height="2" fill="#3a362e"/>
+        <text x="400" y="440" text-anchor="middle" class="stage-label">REFERENCE PHOTOGRAPH</text>
+        <rect x="300" y="200" width="200" height="150" fill="none" stroke="#4a473c" stroke-dasharray="3 6"/>
+      </g>
+      <g id="stage-blockout" class="stage">
+        <rect x="220" y="220" width="120" height="160" fill="#1c1a15" stroke="#514c3f"/>
+        <rect x="360" y="180" width="220" height="200" fill="#1c1a15" stroke="#514c3f"/>
+      </g>
+      <g id="stage-structure" class="stage">
+        <line x1="220" y1="220" x2="220" y2="380" stroke="#6b6555" stroke-width="3"/>
+        <line x1="340" y1="220" x2="340" y2="380" stroke="#6b6555" stroke-width="3"/>
+        <line x1="360" y1="180" x2="360" y2="380" stroke="#6b6555" stroke-width="3"/>
+        <line x1="580" y1="180" x2="580" y2="380" stroke="#6b6555" stroke-width="3"/>
+        <line x1="220" y1="220" x2="580" y2="180" stroke="#6b6555" stroke-width="3"/>
+      </g>
+      <g id="stage-detail" class="stage">
+        <rect x="240" y="300" width="30" height="60" fill="#2b271f" stroke="#7a7462"/>
+        <rect x="400" y="300" width="30" height="60" fill="#2b271f" stroke="#7a7462"/>
+        <rect x="500" y="300" width="30" height="60" fill="#2b271f" stroke="#7a7462"/>
+        <line x1="360" y1="180" x2="480" y2="140" stroke="#7a7462" stroke-width="2"/>
+      </g>
+      <g id="stage-atmosphere" class="stage">
+        <ellipse cx="400" cy="380" rx="320" ry="40" fill="#8c6a3f" opacity="0.12"/>
+        <rect x="220" y="180" width="360" height="200" fill="#8c6a3f" opacity="0.08"/>
+      </g>
+      <g id="stage-polish" class="stage">
+        <image id="polishImg" href="images/construction-final.jpg" x="180" y="140" width="440" height="260" preserveAspectRatio="xMidYMid slice"/>
+        <rect x="180" y="140" width="440" height="260" fill="none" stroke="#8c6a3f" stroke-width="1.5"/>
+      </g>
+    </svg>
+    <p class="construction-caption" id="constructionCaption">REFERENCE</p>
+  </div>
+</section>
+
+<!-- ================= ARCHIVE DOCUMENT (ABOUT) ================= -->
+<section class="section document" id="archive">
+  <p class="section-eyebrow">02 ARCHIVE DOCUMENT</p>
+  <div class="doc-grid">
+    <dl class="doc-facts">
+      <div><dt>DESIGNATION</dt><dd>ANDUTZS</dd></div>
+      <div><dt>MEDIUM</dt><dd>ROBLOX STUDIO</dd></div>
+      <div><dt>DISCIPLINE</dt><dd>ENVIRONMENT BUILDING</dd></div>
+      <div><dt>STATUS</dt><dd>ACTIVE / BUILDING</dd></div>
+    </dl>
+    <div class="doc-text">
+      <p>Every build starts as a question of scale — how tall a ceiling needs to be before a room stops feeling like a set and starts feeling like a place someone actually lives in.</p>
+      <p>Most of my time in Roblox Studio goes into thinking like an architect rather than a scripter: proportion first, then structure, then the small imperfections that make a space believable — worn edges, uneven light, corners built by someone with a reason for building them that way.</p>
+      <p>I'm still early in this, and I'd rather show a handful of spaces I actually care about than pad this page with things that didn't happen. What's here is what I've built.</p>
     </div>
   </div>
-</section>
 
-<!-- ============================================================ -->
-<!-- CONSTRUCTION — process, drawn on scroll -->
-<!-- ============================================================ -->
-<section class="construction" id="construction">
-  <div class="construction__header reveal">
-    <span class="mono dim">004</span>
-    <span class="mono">CONSTRUCTION</span>
-  </div>
-
-  <ol class="construction__list" id="constructionList"><!-- populated by script.js --></ol>
-</section>
-
-<!-- ============================================================ -->
-<!-- ACCESS — final experience / contact -->
-<!-- ============================================================ -->
-<section class="access" id="access">
-  <div class="access__still">
-    <p>Still building.</p>
-  </div>
-
-  <div class="access__reveal">
-    <span class="mono dim">005</span>
-    <span class="mono">CONTACT / ACCESS</span>
-
-    <!-- EDIT: replace href="#" with your real links -->
-    <ul class="access__links">
-      <li><a href="#" data-magnetic>GITHUB</a></li>
-      <li><a href="#" data-magnetic>DISCORD</a></li>
-      <li><a href="#" data-magnetic>EMAIL</a></li>
-    </ul>
+  <p class="section-eyebrow index-spacer">TECHNICAL INDEX</p>
+  <div class="capability-index" id="capabilityIndex">
+    <span data-cap="environment">ENVIRONMENT</span>
+    <span data-cap="architecture">ARCHITECTURE</span>
+    <span data-cap="facility">FACILITY</span>
+    <span data-cap="interior">INTERIOR</span>
+    <span data-cap="landscape">LANDSCAPE</span>
+    <span data-cap="detailing">DETAILING</span>
   </div>
 </section>
 
+<!-- ================= ACCESS / CONTACT ================= -->
+<section class="section access" id="access">
+  <div class="access-fade"></div>
+  <h2 class="access-title">STILL BUILDING.</h2>
+  <p class="section-eyebrow">ACCESS / CONTACT</p>
+  <div class="access-links">
+    <a href="https://github.com/andutzs" target="_blank" rel="noopener">GITHUB</a>
+    <a href="#" target="_blank" rel="noopener">DISCORD</a>
+    <a href="mailto:hello@example.com">EMAIL</a>
+  </div>
+</section>
 </main>
 
-<!-- ============================================================ -->
-<!-- PROJECT VIEW — full takeover, built dynamically -->
-<!-- ============================================================ -->
-<div class="project-view" id="projectView" aria-hidden="true">
-  <div class="project-view__chrome">
-    <button class="project-view__close" id="projectClose" type="button">CLOSE ✕</button>
-    <span class="project-view__index mono" id="projectIndexLabel"></span>
-  </div>
-  <div class="project-view__scroll" id="projectScroll">
-    <div class="project-view__content" id="projectContent"></div>
-  </div>
+<!-- ================= PROJECT TRANSITION OVERLAY ================= -->
+<div class="door" id="door" aria-hidden="true">
+  <div class="door-panel" id="doorPanel"></div>
 </div>
 
-<!-- transition FLIP image, used to animate from preview into the project view -->
-<div class="transition-image" id="transitionImage" aria-hidden="true"></div>
-
-<!-- ============================================================ -->
-<!-- LIGHTBOX — full-screen image viewer -->
-<!-- ============================================================ -->
-<div class="lightbox" id="lightbox" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Image viewer">
-  <button class="lightbox__close" id="lightboxClose" type="button">CLOSE ✕</button>
-  <button class="lightbox__nav lightbox__nav--prev" id="lightboxPrev" type="button" aria-label="Previous image">‹</button>
-  <div class="lightbox__stage">
-    <img id="lightboxImage" src="" alt="">
+<!-- ================= IMAGE VIEWER ================= -->
+<div class="viewer" id="viewer" aria-hidden="true" role="dialog" aria-modal="true">
+  <button class="viewer-close" id="viewerClose" aria-label="Close viewer">CLOSE ✕</button>
+  <button class="viewer-nav viewer-prev" id="viewerPrev" aria-label="Previous image">‹</button>
+  <div class="viewer-frame">
+    <img src="" alt="" id="viewerImg">
+    <div class="viewer-markers" id="viewerMarkers"></div>
   </div>
-  <button class="lightbox__nav lightbox__nav--next" id="lightboxNext" type="button" aria-label="Next image">›</button>
-  <span class="lightbox__counter mono" id="lightboxCounter"></span>
+  <button class="viewer-nav viewer-next" id="viewerNext" aria-label="Next image">›</button>
+  <div class="viewer-count" id="viewerCount">01 / 01</div>
 </div>
 
 <script src="script.js"></script>
