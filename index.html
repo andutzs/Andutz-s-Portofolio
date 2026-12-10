@@ -6,7 +6,60 @@
 <title>ANDUTZS | Roblox builder and environment artist</title>
 <meta name="description" content="Roblox environments, interiors and low poly builds by ANDUTZS.">
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css">
+<style>
+:root{--night:#080a12;--panel:#121522;--paper:#f0ebe8;--mute:#a5a3b3;--sakura:#f4a0c6;--lantern:#ffbd69;color-scheme:dark}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--night);color:var(--paper);font:400 1.05rem/1.65 'Bricolage Grotesque',system-ui,sans-serif}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:2px solid var(--lantern);outline-offset:3px}
+nav{position:fixed;inset:0 0 auto;z-index:5;display:flex;justify-content:space-between;padding:18px 5vw;background:linear-gradient(#080a12e6,transparent)}
+nav span{display:flex;gap:24px}
+nav a:hover{color:var(--lantern)}
+.hero{position:relative;height:100svh;min-height:520px;overflow:hidden}
+.hero img{width:100%;height:100%;object-fit:cover}
+/* lantern light that follows the pointer */
+.shade{position:absolute;inset:0;background:linear-gradient(transparent 45%,var(--night)),radial-gradient(circle at var(--x,50%) var(--y,55%),transparent 0,#05060c80 700px)}
+.title{position:absolute;left:5vw;right:5vw;bottom:6vh}
+h1{font-size:clamp(3.4rem,15vw,13rem);font-weight:800;line-height:.9;letter-spacing:-.04em}
+.title p{max-width:34ch;margin:18px 0 22px}
+.btn{display:inline-block;padding:10px 24px;border-radius:99px;background:var(--lantern);color:#1b1005;font-weight:600}
+section{padding:110px 5vw 0;scroll-margin-top:10px}
+h2{font-size:clamp(2rem,5vw,4rem);font-weight:800;line-height:1.05;letter-spacing:-.025em;margin-bottom:20px}
+.lead{color:var(--mute);margin-bottom:24px}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:28px}
+button{font:inherit;color:inherit;background:var(--panel);border:1px solid #2b2f45;border-radius:99px;padding:6px 18px;cursor:pointer}
+button[aria-pressed=true]{background:var(--sakura);border-color:var(--sakura);color:#250c18}
+.grid{display:grid;grid-template-columns:repeat(6,1fr);gap:40px 20px}
+.card{grid-column:span 3;text-align:left;background:none;border:0;border-radius:0;padding:0}
+.card.wide{grid-column:span 6}
+.card[hidden]{display:none}
+.shot{overflow:hidden;border-radius:14px;aspect-ratio:16/9.4}
+.card.wide .shot{aspect-ratio:21/9}
+.shot img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.card:hover img{transform:scale(1.04)}
+h3{font-size:1.5rem;margin-top:14px;line-height:1.2}
+.card small{color:var(--sakura);font-size:.9rem}
+.card p{color:var(--mute);max-width:60ch}
+.compare{position:relative;--p:50%;border-radius:14px;overflow:hidden}
+.compare img{width:100%;aspect-ratio:16/9.4;object-fit:cover}
+.compare .top{position:absolute;inset:0;height:100%;clip-path:inset(0 0 0 var(--p))}
+.compare i{position:absolute;top:0;bottom:0;left:var(--p);width:3px;margin-left:-1px;background:#fff}
+.compare input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize}
+.compare:focus-within{outline:2px solid var(--lantern)}
+.about{display:grid;grid-template-columns:1fr 1fr;gap:6vw;padding-bottom:100px}
+blockquote{font-size:clamp(1.6rem,3.2vw,2.8rem);line-height:1.2;font-weight:600;color:var(--sakura)}
+.about p{margin-bottom:16px;max-width:60ch}
+dialog{margin:auto;width:min(1300px,96vw);max-width:none;max-height:96vh;border:0;background:var(--night);color:var(--paper)}
+dialog::backdrop{background:#03040af2}
+dialog img{width:100%;max-height:78vh;object-fit:contain}
+.bar{display:flex;align-items:center;gap:14px;padding:12px}
+.bar p{flex:1}
+.bar span{display:block;color:var(--mute);font-size:.9rem}
+@media(max-width:760px){.card,.card.wide{grid-column:span 6}.card.wide .shot{aspect-ratio:16/9.4}.about{grid-template-columns:1fr}nav span{gap:14px}.bar{flex-wrap:wrap}.bar p{order:-1;flex-basis:100%}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.shot img{transition:none}}
+</style>
 </head>
 <body>
 <nav><a href="#top"><b>ANDUTZS</b></a><span><a href="#work">Work</a><a href="#colors">Stadium</a><a href="#about">About</a></span></nav>
@@ -60,6 +113,67 @@
     <button id="close">Close</button>
   </div>
 </dialog>
-<script src="script.js"></script>
+<script>
+// Add a build: copy a line, change the image file, title, category and text.
+const BUILDS = [
+  ['sakura','Sakura shrine path','Environment','Night scene with stone lanterns, fallen petals and a torii gate framing the path.',true],
+  ['cellblock','Prison cell block','Interior','Two tiers of numbered cells, stairs, walkways and shared tables.',true],
+  ['corridor','Facility corridor','Interior','Long service hallway with pipe runs, benches and fluorescent panels.'],
+  ['school-hall','Abandoned school hallway','Horror','Broken lockers, scattered paper and cold ceiling light.'],
+  ['school-wall','Left-behind classroom wall','Horror','Torn posters, empty shelves and debris in near darkness.'],
+  ['bathroom','Cartoon bathroom','Low poly','Bright tiles and chunky props, from the bathtub to the bottles.'],
+  ['stadium-blue','Ice stadium','Stadium','Brick-style football pitch in pale blue with red seating.',false],
+  ['stadium-red','Crimson stadium','Stadium','The same style of pitch in deep red with glowing accents.']
+];
+const $ = id => document.getElementById(id);
+const grid = $('grid'), viewer = $('viewer');
+let shown = BUILDS, at = 0;
+
+BUILDS.forEach(([file,title,cat,text,wide]) => {
+  const card = document.createElement('button');
+  card.className = 'card' + (wide ? ' wide' : '');
+  card.dataset.cat = cat;
+  card.innerHTML = `<div class="shot"><img src="images/${file}.jpg" alt="${title}" loading="lazy"></div><h3>${title}</h3><small>${cat}</small><p>${text}</p>`;
+  card.onclick = () => { open(shown.findIndex(b => b[0] === file)); viewer.showModal(); };
+  grid.append(card);
+});
+
+['All', ...new Set(BUILDS.map(b => b[2]))].forEach((cat, i) => {
+  const b = document.createElement('button');
+  b.textContent = cat;
+  b.setAttribute('aria-pressed', i === 0);
+  b.onclick = () => {
+    [...$('filters').children].forEach(x => x.setAttribute('aria-pressed', x === b));
+    shown = BUILDS.filter(p => cat === 'All' || p[2] === cat);
+    [...grid.children].forEach(c => c.hidden = cat !== 'All' && c.dataset.cat !== cat);
+  };
+  $('filters').append(b);
+});
+
+function open(i) {
+  at = (i + shown.length) % shown.length;
+  const [file,title,,text] = shown[at];
+  $('vImg').src = `images/${file}.jpg`;
+  $('vImg').alt = $('vTitle').textContent = title;
+  $('vText').textContent = text;
+}
+$('prev').onclick = () => open(at - 1);
+$('next').onclick = () => open(at + 1);
+$('close').onclick = () => viewer.close();
+viewer.onkeydown = e => {
+  if (e.key === 'ArrowLeft') open(at - 1);
+  if (e.key === 'ArrowRight') open(at + 1);
+};
+
+const cmp = $('compare');
+cmp.querySelector('input').oninput = e => cmp.style.setProperty('--p', e.target.value + '%');
+
+const hero = $('top');
+hero.onpointermove = e => {
+  const r = hero.getBoundingClientRect();
+  hero.style.setProperty('--x', e.clientX - r.left + 'px');
+  hero.style.setProperty('--y', e.clientY - r.top + 'px');
+};
+</script>
 </body>
 </html>
